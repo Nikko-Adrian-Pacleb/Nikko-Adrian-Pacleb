@@ -48,7 +48,7 @@ const colourTargets = { horizon: U.horizon, zenith: U.zenith, building: U.buildi
 
 // ---------- camera at each stop ----------
 // need: how much of the world, in units, must fit in the free part of the screen.
-const DRONE = new T.Vector3(0, 152, FACADE_Z - 20), PLATES = new T.Vector3(0, 450, -282), SPLATS = new T.Vector3(0, 450, -720), CLOTH = new T.Vector3(0, 450, -500)
+const DRONE = new T.Vector3(0, 152, FACADE_Z - 20), SPLATS = new T.Vector3(0, 450, -282), PLATES = new T.Vector3(0, 450, -500), CLOTH = new T.Vector3(0, 450, -720)
 const orbit = (c, r, az, y) => [c.x + Math.sin(az * deg) * r, c.y + y, c.z + Math.cos(az * deg) * r]
 const wall = (x, y, z) => ({ p: [x, y, z], q: [0, 51, FACADE_Z], need: [106, 100] })
 let galleryLength = 240
@@ -64,7 +64,7 @@ const poses = {
   sandevistan: (t) => ({ p: [lerp(26, 6, t), 140, -118], q: [0, 152, -282], need: [168, 92], narrow: [104, 92], free: 'all' }),
   plates: (t) => ({ p: orbit(PLATES, 122, lerp(66, 0, ramp(0, 0.72, t)), lerp(16, 0, t)), q: PLATES.toArray(), need: [lerp(92, 50, ramp(0.1, 0.8, t)), 46] }),
   cloth: (t) => ({ p: orbit(CLOTH, 130, lerp(36, -30, t), lerp(34, 12, t)), q: [CLOTH.x, CLOTH.y + lerp(9, -7, ramp(0.16, 0.5, t)), CLOTH.z], need: [lerp(92, 60, ramp(0.1, 0.5, t)), 62] }),
-  splats: (t) => ({ p: orbit(SPLATS, 118, lerp(30, -8, t), 3), q: SPLATS.toArray(), need: [64, 84] }),
+  splats: (t) => ({ p: orbit(SPLATS, 118, lerp(26, -7, t), lerp(9, 2, t)), q: [SPLATS.x, SPLATS.y - (W > H ? 0 : 6), SPLATS.z], need: [110, 64], narrow: [98, 62] }),
   algoviz: (t) => ({ p: [lerp(-46, 40, t), lerp(20, 46, t), -1000], q: [0, 32, ROW_Z], need: [196, 72], free: 'bottom' }),
   life: (t) => { const x = lerp(-44, galleryLength - 6, ramp(0, 1, t) * 0.35 + t * 0.65); return { p: [x, GALLERY.y, GALLERY.z + 64], q: [x + 1, GALLERY.y, GALLERY.z], need: [40, 41], narrow: [29, 41], free: 'all' } },
   end: () => ({ p: orbit({ x: -14, y: 0, z: -14 }, 215, 40, 17), q: [-16, 41, -16], need: [84, 98], free: 'title' }),
@@ -118,6 +118,7 @@ export async function start(canvas, options = {}) {
   const labels = document.getElementById('labels')
   const tag = (text, cls) => labels.appendChild(Object.assign(document.createElement('span'), { textContent: text, className: cls }))
   const partTags = [['lidar', 'LiDAR'], ['pi', 'Raspberry Pi 5'], ['control', 'Flight controller'], ['arm0', 'Generative-design arm'], ['tof', 'Time-of-flight sensors'], ['power', 'Battery']].map(([k, text]) => ({ k, el: tag(text, 'part' + (k === 'control' || k === 'power' ? ' left' : '')) }))
+  const sides = [tag('Retrained splats', ''), tag('Standard splatting', '')]
   let printTags = []
   const extras = (async () => {
     plates = makePlates('img/plates-icon.jpg'); plates.group.position.copy(PLATES)
@@ -126,7 +127,7 @@ export async function start(canvas, options = {}) {
     prints = makeGallery(gallery.filter((p) => p.src || showEmpty)); galleryLength = prints.length
     printTags = gallery.filter((p) => p.src || showEmpty).map((p) => tag(p.caption, 'print'))
     scene.add(plates.group, cloth.group, row.mesh, prints.group)
-    ;[drone, splats] = await Promise.all([makeDrone('models/drone-arm.json'), makeSplats('img/photos/campanile-day.jpg', small)])
+    ;[drone, splats] = await Promise.all([makeDrone('models/drone-arm.json'), makeSplats('img/projects/train-3dgs.jpg', 'img/projects/train-distilled.jpg', small)])
     drone.root.position.copy(DRONE); splats.mesh.position.copy(SPLATS)
     trail = makeTrail(drone.ghostGeo, small ? 16 : 26)
     scene.add(drone.root, trail, splats.mesh)
@@ -209,7 +210,7 @@ export async function start(canvas, options = {}) {
     const heroish = 1 - ramp(0.4, 1, T01)
     if (wide) U.hush.value.set(1, 0, 0.5, textual * lerp(1, 0.85, heroish)); else U.hush.value.set(0, heroish > 0.5 ? 1 : -1, heroish > 0.5 ? 0.5 : -0.44, textual)
 
-    const cityOn = T01 < names.indexOf('plates') - 0.25 || T01 > names.indexOf('life') + 0.3
+    const cityOn = T01 < names.indexOf('splats') - 0.25 || T01 > names.indexOf('life') + 0.3
     city.visible = logo.visible = cityOn
     ground.visible = cityOn || w('algoviz') > 0
     facade.group.visible = cityOn
@@ -255,7 +256,15 @@ export async function start(canvas, options = {}) {
     }
     if (splats) {
       const ip = names.indexOf('splats')
-      splats.update(camera, here === 'splats' ? lerp(0.12, 1, ramp(0.0, 0.6, t)) : T01 < ip ? 0.12 * ramp(ip - 0.6, ip, T01) : 1, ramp(ip - 0.62, ip - 0.2, T01) * (1 - ramp(ip + 0.08, ip + 0.34, T01)))
+      const on = ramp(ip - 0.62, ip - 0.2, T01) * (1 - ramp(ip + 0.14, ip + 0.5, T01)), formed = here === 'splats' ? lerp(0.12, 1, ramp(0, 0.4, t)) : T01 < ip ? 0.12 * ramp(ip - 0.6, ip, T01) : 1
+      const tuned = T01 < ip ? 0 : here !== 'splats' ? 1 : still.matches ? 0.5 : ramp(0.46, 0.88, t)
+      splats.update(camera, formed, on, tuned)
+      const [cx, cy, cz] = splats.corner, seen = on * ramp(0.94, 1, formed)
+      if (seen > 0 || sides.on) {
+        setLabel(sides[0], v2.set(-cx, cy, cz).add(SPLATS), seen * ramp(0.12, 0.3, tuned), 0, 8, true)
+        setLabel(sides[1], v2.set(cx, cy, cz).add(SPLATS), seen * (1 - ramp(0.7, 0.88, tuned)), -(sides[1].wide ??= sides[1].offsetWidth), 8, true)
+        sides.on = seen > 0
+      }
     }
     if (row) {
       const ip = names.indexOf('algoviz')

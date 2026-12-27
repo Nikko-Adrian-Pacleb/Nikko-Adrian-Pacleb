@@ -17,13 +17,13 @@
 
 <header class="top" id="top">
   <div class="bar">
-    <a class="mark" href="#top" aria-label="Back to the top">
+    <a class="mark" href="index.html" aria-label="Back to the start page">
       <svg viewBox="0 0 372 400" aria-hidden="true"><path d="M0 22 43 48V310L0 285ZM54 55 66 62 95 133 155 167V211L120 190 144 250V368L132 361 103 290 43 256V212L79 233 54 172ZM155 113 197 138 241 112V376L197 400 155 375ZM251 105 310 78C345 66 372 85 372 126 372 180 335 245 290 264L251 282Z"/></svg>
     </a>
     <nav aria-label="Sections">
       <a href="#about">About</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#photos">Photos</a><a href="#contact">Contact</a>
     </nav>
-    <a class="switch" href="index.html">3D site</a>
+    <a class="switch" href="3d.html">3D site</a>
   </div>
   <div class="intro">
     <h1>Nikko Adrian Pacleb</h1>
@@ -84,16 +84,33 @@
       <img src="img/projects/orama.jpg" width="1200" height="900" loading="lazy" alt="An exploded view of the drone, from the LiDAR on top to the battery underneath, above a crimson city.">
       <div>
         <h3>Project Orama</h3>
+        <p class="when">Founder and lead<br>April to August 2025</p>
         <p>An autonomous drone that navigates without GPS. I founded and led the team, wrote the OpenCV perception that feeds a real-time C++ flight controller, and designed how the cameras, LiDAR, and time-of-flight sensors talk to the motors.</p>
         <p><a href="https://github.com/Nikko-Adrian-Pacleb/ProjectOrama-AutonomousVisionDrone">Code and CAD on GitHub</a></p>
         <div class="shots" data-work="orama"></div>
       </div>
     </article>
     <article class="wide">
+      <div class="compare">
+        <img src="img/projects/train-distilled.jpg" width="960" height="534" loading="lazy" alt="A green locomotive rendered from retrained splats, with crisp dark machinery under the body.">
+        <img class="over" src="img/projects/train-3dgs.jpg" width="960" height="534" loading="lazy" alt="The same view from standard Gaussian splatting, washed out by a white haze.">
+        <span>Standard splatting</span><span>RenderDistill</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Compare standard splatting with RenderDistill">
+      </div>
+      <div>
+        <h3>RenderDistill, Gaussian splats that pop less</h3>
+        <p class="when">CS 184 final project<br>November to December 2026</p>
+        <p>Real-time Gaussian splatting sorts its soft blobs only roughly, so colors bleed and pop as the camera moves. StopThePop sorts them far more carefully, but every frame takes longer. We used it as a teacher and retrained existing scenes until the fast renderer matched it, with no extra cost per frame.</p>
+        <p>On all eight scenes we tested, the result landed much closer to StopThePop than to standard splatting. I built and tested the training with my team, analyzed the blending errors, and helped write the method section. Made with Raymond Tsao, Ria Jain, and Noah Steigler.</p>
+        <p><a href="https://raymond112514.github.io/CS284-Final/#final">Paper, videos, and results</a></p>
+      </div>
+    </article>
+    <article class="wide">
       <img src="img/projects/sandevistan.jpg" width="1200" height="900" loading="lazy" alt="A drone crossing a green sky with a long rainbow of afterimages behind it.">
       <div>
         <h3>Recreating the Sandevistan</h3>
-        <p>CS 180 final project. A person is cut out of live video and leaves a trail of neon afterimages, and the trail stays pinned to the room while the camera moves. It runs on a webcam or on recorded clips. Made with Victor Li, Howard Yao, and Eric Vo.</p>
+        <p class="when">CS 180 final project<br>November to December 2026</p>
+        <p>A person is cut out of live video and leaves a trail of neon afterimages, and the trail stays pinned to the room while the camera moves. It runs on a webcam or on recorded clips. Made with Victor Li, Howard Yao, and Eric Vo.</p>
         <p><a href="https://nikko-adrian-pacleb.github.io/CS180-FinalProject/">Project page and videos</a></p>
       </div>
     </article>
@@ -103,46 +120,46 @@
       <article>
         <img src="img/projects/plates.jpg" width="1200" height="900" loading="lazy" alt="Red, green and blue copies of a church interior sliding toward each other.">
         <h4>Colorizing glass plates</h4>
+        <p class="when">September 2026</p>
         <p>Lines up the red, green, and blue exposures Sergei Prokudin-Gorskii shot in the early 1900s, coarse to fine, into color photographs.</p>
         <a href="https://nikko-adrian-pacleb.github.io/CS180-Projects/1/index.html">Write-up</a>
       </article>
       <article>
         <img src="img/photos/campanile-blend.jpg" width="768" height="1024" loading="lazy" alt="The Campanile with day on the left fading into night on the right.">
         <h4>Filters and frequencies</h4>
+        <p class="when">September 2026</p>
         <p>Hybrid images and multiresolution blending, including one Campanile that is half day and half night.</p>
         <a href="https://nikko-adrian-pacleb.github.io/CS180-Projects/2/index.html">Write-up</a>
       </article>
       <article>
         <img src="img/projects/flow-anagram.jpg" width="766" height="370" loading="lazy" alt="An oil painting of an old man that shows people around a campfire when turned upside down.">
         <h4>Flow models</h4>
+        <p class="when">October 2026</p>
         <p>Flow matching trained from scratch, and visual anagrams: an old man who becomes a campfire when you turn the picture over.</p>
         <a href="https://nikko-adrian-pacleb.github.io/CS180-Projects/3/index.html">Write-up</a>
       </article>
       <article>
         <img src="img/photos/pink-street.jpg" width="1134" height="1142" loading="lazy" alt="A street crossing under a pink sky, stitched from two photos.">
         <h4>Automatic panoramas</h4>
+        <p class="when">October to November 2026</p>
         <p>Finds matching corners between overlapping photos, works out how the camera turned, and stitches them together.</p>
         <a href="https://nikko-adrian-pacleb.github.io/CS180-Projects/4/index.html">Write-up</a>
       </article>
     </div>
 
-    <h3 class="course">From CS 184, computer graphics and imaging</h3>
-    <div class="grid three">
-      <article>
-        <img src="img/projects/splats.jpg" width="1200" height="900" loading="lazy" alt="The Campanile rebuilt from thousands of soft colored blobs.">
-        <h4>Sorting for Gaussian splatting</h4>
-        <p>Final project with Noah Stiegler, Raymond Tsao, and Ria Jain: reusing the expensive part of depth sorting from one frame to the next, so motion stays smooth without popping.</p>
-        <a href="https://github.com/Nikko-Adrian-Pacleb/UCB-CS184-FinalProject">Project repository</a>
-      </article>
+    <h3 class="course">More from CS 184, computer graphics and imaging</h3>
+    <div class="grid two">
       <article>
         <img src="img/projects/pathtracer-bunny.jpg" width="468" height="348" loading="lazy" alt="A white rabbit in a box with one red and one blue wall, lit from above.">
         <h4>Path tracer</h4>
+        <p class="when">October to November 2026</p>
         <p>Follows light around a scene ray by ray, with a tree of bounding boxes for speed and extra samples only where the picture is still noisy.</p>
         <a href="https://cal-cs184-student.github.io/hw3-np-writeup/">Write-up</a>
       </article>
       <article>
         <img src="img/projects/cloth-campanile.jpg" width="440" height="430" loading="lazy" alt="A cloth printed with the Campanile draped over a sphere.">
         <h4>Cloth simulator</h4>
+        <p class="when">November 2026</p>
         <p>Point masses and springs that drape, fold, and collide, drawn with shaders I wrote for lighting, bumps, and reflections.</p>
         <a href="https://cal-cs184-student.github.io/hw4-np-writeup/">Write-up</a>
       </article>
@@ -152,6 +169,7 @@
       <img src="img/projects/algoviz.jpg" width="1200" height="900" loading="lazy" alt="A row of towers part of the way through being sorted by height.">
       <div>
         <h3>AlgoViz</h3>
+        <p class="when">April 2023</p>
         <p>Interactive pictures of how algorithms work, made with D3 for students I was tutoring. It also has a few small drawing apps and games.</p>
         <p><a href="https://nikko-adrian-pacleb.github.io/AlgoViz/index.html">Open AlgoViz</a></p>
       </div>
@@ -168,7 +186,7 @@
   <h2>This is the end!</h2>
   <p>Not of the world, only of my portfolio. If you’d like to work on something together, write to me.</p>
   <p class="mail"><a href="mailto:pacleb.nikko@gmail.com">pacleb.nikko@gmail.com</a></p>
-  <p class="more"><a href="https://www.linkedin.com/in/nikko-adrian-pacleb/">LinkedIn</a><a href="https://github.com/Nikko-Adrian-Pacleb">GitHub</a><a href="index.html">Fly through the 3D site</a></p>
+  <p class="more"><a href="https://www.linkedin.com/in/nikko-adrian-pacleb/">LinkedIn</a><a href="https://github.com/Nikko-Adrian-Pacleb">GitHub</a><a href="3d.html">Fly through the 3D site</a></p>
 </footer>
 <script type="module" src="js/classic.js"></script>
 </body>

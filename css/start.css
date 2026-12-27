@@ -1,0 +1,49 @@
+/* The start page: one city drawn twice, in 3D and flat. The line between them moves toward the side you don't point at. */
+@property --split{syntax:'<percentage>';inherits:true;initial-value:50%}
+html,body{height:100%}
+body{background:var(--sky)}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.start{--split:50%;position:relative;height:100vh;height:100svh;min-height:340px;overflow:hidden;transition:--split .65s cubic-bezier(.2,.8,.2,1)}
+.start:has(.deep:hover),.start:has(.deep:focus-visible){--split:58%}
+.start:has(.flat:hover),.start:has(.flat:focus-visible){--split:42%}
+.start.to-deep{--split:100%!important}.start.to-flat{--split:0%!important}
+.side{position:absolute;inset:0;text-decoration:none;outline:0}
+.deep{color:#fff;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.flat{color:var(--ink);background:#fff;clip-path:inset(0 0 0 var(--split))}
+.side picture,.side picture img,#live,.city{position:absolute;inset:0;width:100%;height:100%}
+.side picture img{object-fit:cover;object-position:0 100%}
+#live{opacity:0;transition:opacity .8s}.live #live{opacity:1}
+.city{top:auto;height:auto;aspect-ratio:1440/640;overflow:hidden}
+.city svg,.city img{display:block;width:100%;height:auto}
+.city path{transition:opacity .5s}
+.name{position:absolute;left:5vw;top:clamp(20px,6.5vh,72px);display:grid;gap:.9vw;white-space:nowrap}
+.name b{font-size:8.35vw;font-weight:900;font-stretch:100%;line-height:.9;letter-spacing:-.02em}
+.name i{font-style:normal;font-size:clamp(16px,1.55vw,24px)}
+.pick{position:absolute;bottom:clamp(16px,5vh,56px);display:grid;gap:4px;width:min(36vw,350px);padding:18px 22px 20px;font-size:16px;line-height:1.4;transition:opacity .2s}
+.pick span{text-wrap:balance}
+.pick b{font-size:clamp(24px,2.5vw,36px);font-weight:800;font-stretch:112%;line-height:1.05;letter-spacing:-.015em}
+.deep .pick{left:5vw;color:var(--ink);background:#fff}
+.flat .pick{left:calc(var(--split) + 4vw);color:#fff;background:var(--sky)}
+.side:hover .pick b,.side:focus-visible .pick b{text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.18em}
+.side:focus-visible .pick{outline:3px solid var(--ink);outline-offset:3px}
+.deep:focus-visible .pick{outline-color:#fff}
+.to-deep .pick,.to-flat .pick{opacity:0}
+@media (prefers-reduced-motion:no-preference){.start{animation:open 1.1s cubic-bezier(.2,.8,.2,1)}@keyframes open{from{--split:100%}}}
+@media (prefers-reduced-motion:reduce){.start,.city path{transition:none}}
+
+/* Upright screens: 3D above, classic below. */
+@media (max-aspect-ratio:1/1){
+  .start{min-height:560px}
+  .deep{clip-path:inset(0 0 calc(100% - var(--split)) 0)}
+  .flat{clip-path:inset(var(--split) 0 0 0)}
+  .side picture,#live{height:60%}
+  .name{left:max(5vw,20px);top:22px;gap:10px}
+  .name b{font-size:min(13.2vw,9svh)}.name b span{display:block}
+  .flat .name{display:none}
+  .pick{width:auto;max-width:min(330px,calc(100% - 40px));padding:13px 17px 15px}
+  .deep .pick{left:max(5vw,20px);bottom:calc(100% - var(--split) + 20px)}
+  .flat .pick{left:max(5vw,20px);bottom:22px}
+  .city{aspect-ratio:auto;height:46%}
+  .city svg,.city img{width:100%;height:100%;object-fit:cover;object-position:75% 0}
+}
+@media (max-height:460px) and (min-aspect-ratio:1/1){.pick{padding:10px 14px 12px;font-size:14px;width:min(40vw,350px)}}
