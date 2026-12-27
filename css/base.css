@@ -1,0 +1,15 @@
+/* Shared by both pages: typeface, colours from the NP logo, links, focus. */
+@font-face{font-family:Archivo;src:url(../fonts/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--crimson:#9e1818;--sky:#b51d1d;--ink:#140d0d;--paper:#f6f2ed}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;font:400 17px/1.55 Archivo,'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,figure,ul{margin:0}
+h1,h2,h3{font-weight:800;font-stretch:112%;line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:.08em}
+img{max-width:100%;height:auto;display:block}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.skip{position:absolute;left:-999px;top:0;z-index:20;padding:12px 18px;background:#fff;color:var(--ink)}
+.skip:focus{left:12px;top:12px}
+.mark svg{display:block;height:40px;width:auto;fill:currentColor}

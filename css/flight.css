@@ -1,0 +1,58 @@
+/* The 3D page. The canvas sits behind; the text is ordinary HTML on top. */
+html{background:var(--sky)}
+body{color:#fff;background:linear-gradient(#8a1313,#c02020 70%)}
+#view,#labels{position:fixed;inset:0;width:100%;height:100lvh}
+#view{opacity:0;transition:opacity .5s}
+.ready #view{opacity:1}
+#labels{pointer-events:none;overflow:hidden;z-index:2}
+#labels span{position:absolute;left:0;top:0;opacity:0;font-size:14px;line-height:1.25;font-weight:600;white-space:nowrap;will-change:transform}
+#labels .part::before{content:'';position:absolute;right:calc(100% + 6px);top:.62em;width:26px;height:1.5px;background:var(--ink)}
+#labels .part{padding:3px 8px;background:var(--ink);color:#fff}
+#labels .part.left::before{right:auto;left:calc(100% + 6px)}
+main{position:relative;z-index:3}
+.stop{position:relative;height:calc(var(--h)*1vh);height:calc(var(--h)*1svh);pointer-events:none}
+.panel{position:sticky;top:0;height:100vh;height:100svh;display:grid;align-items:center;padding:88px max(5vw,20px) 40px;opacity:var(--o,1)}
+.panel.low{align-items:end;padding-bottom:9vh}
+.panel.high{align-items:start;padding-top:max(14vh,104px)}
+.copy{display:grid;grid-template-columns:minmax(0,1fr);gap:1.05em;width:min(40vw,480px);transform:translateY(calc((1 - var(--o,1))*var(--from,1)*26px))}
+.copy>*{pointer-events:auto}
+.copy h1{font-size:clamp(46px,7.6vw,128px);font-weight:900;line-height:.9;width:min(52vw,9.2em);font-stretch:calc(62% + var(--open,1)*58%)}
+.copy h2{font-size:clamp(33px,4.3vw,66px);font-stretch:calc(70% + var(--o,1)*44%);width:min(44vw,600px)}
+.role{font-weight:650;line-height:1.4}
+.hero .panel,[data-stop=end] .panel{align-items:start;padding-top:max(17vh,104px)}
+.hint a,.go{font-weight:700}
+.go{display:inline-block;padding:9px 0}
+.links{display:flex;flex-wrap:wrap;gap:0 1.6em}
+.links .go[href^=mailto]{flex-basis:100%;font-size:clamp(19px,1.9vw,26px)}
+.fine{font-size:15px}
+#engine{display:block}
+.bar{position:fixed;z-index:10;inset:0 0 auto;display:flex;align-items:center;gap:28px;padding:18px max(5vw,20px);font-size:16px;font-weight:650;transition:color .35s}
+.bar a{text-decoration:none;padding:10px 0}
+.bar a:hover,.bar a[aria-current]{text-decoration:underline}
+.bar nav{display:flex;gap:26px;margin-left:auto}
+.tone-light .bar,.tone-light #labels{color:var(--ink)}
+[data-stop=life],[data-stop=end],[data-stop=splats],[data-stop=cloth]{color:var(--ink)}
+.shots{display:flex;gap:10px;margin-top:.3em}
+.shots img{width:210px;aspect-ratio:3/2;object-fit:cover}
+.shots .empty{display:grid;place-items:end start;width:210px;aspect-ratio:3/2;padding:10px 12px;border:1.5px dashed currentColor;font-size:14px;line-height:1.3;font-weight:600}
+
+/* No 3D available: flat colours, everything still readable. */
+.flat #view,.flat #labels{display:none}
+.flat .stop{height:auto}.flat .panel{position:static;height:auto;min-height:86svh}
+.flat [data-stop=life],.flat [data-stop=end],.flat [data-stop=splats],.flat [data-stop=cloth]{background:var(--paper)}
+.flat .panel{gap:32px}.prints{display:flex;flex-wrap:wrap;gap:12px;pointer-events:auto}.prints img{height:220px;max-width:100%;object-fit:cover}
+.flat [data-stop=about],.flat [data-stop=plates]{background:var(--ink)}
+
+@media (max-width:1000px){.bar nav{gap:18px}}
+@media (max-width:560px),(max-aspect-ratio:1/1){
+  .bar{padding-block:12px;gap:16px}
+  .panel,.panel.low{align-items:end;padding-bottom:max(5svh,26px)}
+  .hero .panel,[data-stop=end] .panel,.panel.high{align-items:start;padding-top:max(12svh,92px)}
+  .copy,.copy h1,.copy h2{width:min(100%,560px)}
+  .copy{gap:.8em}
+  .copy h1{font-size:clamp(44px,13.6vw,104px)}
+  .shots img,.shots .empty{width:150px}
+}
+@media (max-width:760px){.bar nav{display:none}.bar .switch{margin-left:auto}body{font-size:16px}}
+@media (max-height:620px) and (min-aspect-ratio:1/1){.shots{display:none}body{font-size:14.5px;line-height:1.4}.copy{width:min(41vw,480px);gap:.6em}.go{padding-block:6px}[data-stop=end] .copy{padding:14px 16px;margin-left:-16px;background:var(--paper)}.copy h1{font-size:clamp(38px,7.6vw,96px)}.copy h2{font-size:clamp(25px,3.4vw,40px)}.panel{padding-block:64px 18px}}
+@media (prefers-reduced-motion:reduce){.copy{transform:none}#view,.bar{transition:none}}

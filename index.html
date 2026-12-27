@@ -1,261 +1,167 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NAAP Dev</title>
-    <link rel="stylesheet" href="./assets/css/aos.css" />
-    <link rel="stylesheet" href="./assets/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="./assets/css/line-awesome.min.css" />
-    <link rel="stylesheet" href="./assets/css/style.css" />
-  </head>
-  <body>
-    <!-- Header Start -->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
-      <div class="container flex-lg-column">
-        <a class="navbar-brand mb-lg-4 mx-lg-auto" href="#"
-          ><span class="h3 fw-bold d-block d-lg-none">Nikko Pacleb</span>
-          <img
-            src="./assets/images/profile.jpg"
-            class="d-none d-lg-block rounded-circle"
-            alt="Profile Image"
-          />
-        </a>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nikko Adrian Pacleb</title>
+<meta name="claude:search" content="Personal portfolio of Nikko Adrian Pacleb, a software engineer studying at UC Berkeley. Scrolling flies a camera through a crimson and black 3D city: a tower whose windows act as a screen for each job, a drone that comes apart, and a hanging photo gallery. A calmer classic version is linked.">
+<meta name="description" content="Nikko Adrian Pacleb, software engineer. Drones, robots, cameras, and the software that helps them sense the world.">
+<meta name="theme-color" content="#a81a1a">
+<link rel="icon" href="img/mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/flight.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+<canvas id="view" aria-hidden="true"></canvas>
+<div id="labels" aria-hidden="true"></div>
 
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarNav"
-          aria-controls="navbarNav"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav ms-auto flex-lg-column text-lg-center">
-            <li class="nav-link nav-icon">
-              <a
-                href="https://www.linkedin.com/in/nikko-adrian-pacleb/"
-                target="_blank"
-                class="nav-icon"
-                ><i class="lab la-linkedin"></i
-              ></a>
-              <a
-                href="https://github.com/Nikko-Adrian-Pacleb"
-                target="_blank"
-                class="nav-icon"
-                ><i class="lab la-github"></i
-              ></a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="#home"
-                >Home</a
-              >
-            </li>
-            <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="#about"
-                >About</a
-              >
-            </li>
-            <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="#projects"
-                >Projects</a
-              >
-            </li>
-            <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="#contact"
-                >Contact</a
-              >
-            </li>
-          </ul>
-        </div>
-      </div>
-    </nav>
-    <!-- Header End -->
-    <!-- Content Start -->
-    <div id="content-wrapper">
-      <!-- Home Start -->
-      <section id="home" class="full-height px-lg-5">
-        <div class="container">
-          <div class="row">
-            <div class="col-lg-10">
-              <h1 class="display-4 fw-bold">
-                <span class="text-brand">Full Stack</span> developer and
-                <span class="text-brand">Software Engineer</span> creating
-                innovative solutions for businesses
-              </h1>
-              <!-- <p>Hi I am Nikko Adrian Pacleb, I am a developer that have developed projects to provide solutions on certain business challenges. I also love to share my passion in computer science by teaching others through tutoring and my AlgoViz project</p> -->
-              <p>
-                Welcome to my page! I am a developer that loves to share their
-                passion in computer science by teaching others through tutoring
-                and my AlgoViz project
-              </p>
-              <a href="#projects" class="btn btn-brand">Projects</a>
-              <a href="#contact" class="custom-link mx-3"
-                >Email: pacleb.nikko@gmail.com</a
-              >
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- Home End -->
-      <!-- About Start -->
-      <section id="about" class="full-height px-lg-5">
-        <div class="container">
-          <div class="row pb-4">
-            <div class="col-lg-10">
-              <h1><span class="text-brand">About</span> Nikko Adrian Pacleb</h1>
+<header class="bar">
+  <a class="mark" href="#top" aria-label="Back to the start">
+    <svg viewBox="0 0 372 400" aria-hidden="true"><path d="M0 22 43 48V310L0 285ZM54 55 66 62 95 133 155 167V211L120 190 144 250V368L132 361 103 290 43 256V212L79 233 54 172ZM155 113 197 138 241 112V376L197 400 155 375ZM251 105 310 78C345 66 372 85 372 126 372 180 335 245 290 264L251 282Z"/></svg>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#about">About</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#life">Life</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="switch" href="classic.html">Classic site</a>
+</header>
 
-              <p>
-                Hi I am Nikko Pacleb! I am a passionate developer that creates
-                web app and softwares that have a recent focus on providing
-                technological solutions to business problems. I truly believe
-                that technology can solve and improve a lot of difficulties
-                people experience in their business or jobs by providing
-                efficient solutions to make working easier.
-              </p>
-              <p>
-                I also like to share my passion in Computer Science by teaching
-                people about it by doing tutor work and making projects that
-                aims to teach people. Computer Science can be intimidating to
-                some people and I want to help make it available for everyone.
-              </p>
-              <!-- <p>
-                I also make projects that relates to my personal life such as
-                finance manager and language learning apps.
-              </p> -->
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-lg-8">
-              <h6 class="text-brand">Expertise</h6>
-              <p>
-                Data Structure, Web Development, Software Development, Object
-                Oriented Programming, Algorithm, Database, Git Version Control,
-                Data Visualization, Full-stack Development
-              </p>
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-lg-8">
-              <h6 class="text-brand">Programming</h6>
-              <p>
-                Javascript, Java, C++/C, C#, ExpressJS, NodeJS, D3, ReactJS,
-                MongooseJS, MongoDB, HTML&CSS, Bootstrap
-              </p>
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-lg-8">
-              <h6 class="text-brand">Hobbies</h6>
-              <p>Photography, 3D Modelling, Spoken Language Learning</p>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- About End -->
-      <!-- Projects Start -->
-      <section id="projects" class="full-height px-lg-5">
-        <div class="container">
-          <div class="row">
-            <div class="col-lg-10">
-              <h1 class="text-brand">Projects</h1>
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-lg-10">
-              <div class="project">
-                <h4 class="text-brand">Algorithm: AlgoViz</h4>
-                <p>
-                  AlgoViz is made to help learning algorithm and coding easier
-                  for everyone. Algorithm can be a complex subject, AlgoViz aims
-                  to help simplify it by providing interactive visual samples
-                  made from D3 on how those algorithms work. If you are a visual
-                  learner or want to see how algorithms work, AlgoViz is here to
-                  help.
-                </p>
-                <a
-                  href="https://nikko-adrian-pacleb.github.io/AlgoViz/index.html"
-                  target="_blank"
-                  class="btn btn-brand"
-                  >Visit Site</a
-                >
-              </div>
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-lg-10">
-              <div class="project">
-                <h4 class="text-brand">Code Vizuals: AlgoViz</h4>
-                <p>
-                  AlgoViz is not limited to visualizing algorithms, it also
-                  includes other visualizations of different topics from simple
-                  drawing apps, simple games, etc.
-                </p>
-                <a
-                  href="https://nikko-adrian-pacleb.github.io/AlgoViz/other/index.html"
-                  target="_blank"
-                  class="btn btn-brand"
-                  >Visit Site</a
-                >
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- Projects End -->
-      <!-- Contact Start -->
-      <section id="contact" class="full-height px-lg-5">
-        <div class="container">
-          <div class="row">
-            <div class="col-lg-10">
-              <h1 class="text-brand">Contact</h1>
-            </div>
-          </div>
+<main id="top">
+  <section class="stop hero" data-stop="hero" style="--h:210">
+    <div class="panel"><div class="copy">
+      <h1>Nikko Adrian Pacleb</h1>
+      <p>I write software for machines that have to sense the world: drones, robots, and cameras.</p>
+      <p class="hint"><a href="#about">Scroll to fly through</a></p>
+    </div></div>
+  </section>
 
-          <div class="row">
-            <div class="col-lg-10">
-              <p>
-                This is the end! Not of the world but only my portfolio. Thank
-                you so much for checking out my portfolio and projects. If you
-                wish to contact me pls email me at
-                <span class="text-brand">pacleb.nikko@gmail.com</span> or
-                through my number
-                <span class="text-brand">(626) 650-4069</span>
-              </p>
-              <h6>
-                <span class="text-brand">Email: </span>pacleb.nikko@gmail.com
-              </h6>
-              <h6><span class="text-brand">Phone: </span>(626) 650-4069</h6>
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-lg-10">
-              <a
-                href="https://www.linkedin.com/in/nikko-adrian-pacleb/"
-                target="_blank"
-                class="contact-icon"
-                ><i class="lab la-linkedin"></i
-              ></a>
-              <a
-                href="https://github.com/Nikko-Adrian-Pacleb"
-                target="_blank"
-                class="contact-icon"
-                ><i class="lab la-github"></i
-              ></a>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- Content End -->
-    </div>
+  <section class="stop" id="about" data-stop="about" style="--h:200">
+    <div class="panel"><div class="copy">
+      <h2>I started at fourteen</h2>
+      <p>I asked my teacher how the older students were making software. She handed me the programs and the lessons, and I haven’t stopped since.</p>
+      <p>Now I study electrical engineering and computer science at UC Berkeley, and run client projects as a vice president of Business &amp; Software at Berkeley.</p>
+    </div></div>
+  </section>
 
-    <!-- Content End -->
-    <script src="./assets/js/aos.js"></script>
-    <script src="./assets/js/bootstrap.bundle.min.js"></script>
-    <script src="./assets/js/main.js"></script>
-  </body>
+  <section class="stop" id="work" data-stop="emcore" style="--h:165">
+    <div class="panel"><div class="copy">
+      <h2>EMCORE</h2>
+      <p class="role">Engineering intern, R&amp;D and manufacturing<br>Since November 2026</p>
+      <p>Predicting how motion sensors will test before they’re finished, using machine learning on the data from building them.</p>
+      <div class="shots" data-work="emcore"></div>
+    </div></div>
+  </section>
+
+  <section class="stop" data-stop="coupang" style="--h:165">
+    <div class="panel"><div class="copy">
+      <h2>Coupang</h2>
+      <p class="role">Software engineer intern, through Business &amp; Software at Berkeley<br>September to December 2026</p>
+      <p>A pipeline that turns product photos and seller notes into clean, searchable listings, using vision models small enough to run locally.</p>
+      <div class="shots" data-work="coupang"></div>
+    </div></div>
+  </section>
+
+  <section class="stop" data-stop="slb" style="--h:165">
+    <div class="panel"><div class="copy">
+      <h2>SLB</h2>
+      <p class="role">Software engineering intern<br>May to August 2026</p>
+      <p>A React app whose interface is assembled while you use it. AI agents pick the parts, place them, and change them as the conversation moves.</p>
+      <div class="shots" data-work="slb"></div>
+    </div></div>
+  </section>
+
+  <section class="stop" data-stop="sailboat" style="--h:165">
+    <div class="panel"><div class="copy">
+      <h2>Sailing drones</h2>
+      <p class="role">Controls and embedded software researcher, UC Berkeley<br>September to December 2025</p>
+      <p>The radio link home for autonomous sailboats: from a microcontroller on deck, over patchy water, to a live dashboard on shore.</p>
+      <div class="shots" data-work="sailboat"></div>
+    </div></div>
+  </section>
+
+  <section class="stop" data-stop="jpl" style="--h:190">
+    <div class="panel"><div class="copy">
+      <h2>NASA Jet Propulsion Laboratory</h2>
+      <p class="role">Software, then systems engineering intern<br>February to August 2025</p>
+      <p>Ground-station and visualization software for robotic missions, the logging behind it, and a way to ask mission documents a question in plain language.</p>
+      <div class="shots" data-work="jpl"></div>
+    </div></div>
+  </section>
+
+  <section class="stop" id="projects" data-stop="orama" style="--h:270">
+    <div class="panel"><div class="copy">
+      <h2>A drone that flies without GPS</h2>
+      <p>I founded and led Project Orama. OpenCV does the seeing, a C++ control loop keeps it level, and a Raspberry Pi 5 decides where to go.</p>
+      <p>The arms are our real generative-design part, loaded from the project’s CAD.</p>
+      <p><a class="go" href="https://github.com/Nikko-Adrian-Pacleb/ProjectOrama-AutonomousVisionDrone">Project Orama on GitHub</a></p>
+      <div class="shots" data-work="orama"></div>
+    </div></div>
+  </section>
+
+  <section class="stop" data-stop="sandevistan" style="--h:200">
+    <div class="panel low"><div class="copy">
+      <h2>Afterimages, live</h2>
+      <p>Our CS 180 final recreates the Sandevistan from <cite>Cyberpunk: Edgerunners</cite>. It cuts a person out of live video, leaves a neon trail, and pins the trail to the room while the camera moves. Made with Victor Li, Howard Yao, and Eric Vo.</p>
+      <p><a class="go" href="https://nikko-adrian-pacleb.github.io/CS180-FinalProject/">See the project and videos</a></p>
+    </div></div>
+  </section>
+
+  <section class="stop" data-stop="plates" style="--h:230">
+    <div class="panel"><div class="copy">
+      <h2>Three plates, one photo</h2>
+      <p>In the early 1900s Sergei Prokudin-Gorskii photographed the Russian Empire three times per scene, through red, green, and blue filters.</p>
+      <p>For CS 180 I wrote the code that lines the plates back up. Keep scrolling and it will.</p>
+      <p><a class="go" href="https://github.com/Nikko-Adrian-Pacleb/CS180-Projects">CS 180 projects</a></p>
+    </div></div>
+  </section>
+
+  <section class="stop" data-stop="cloth" style="--h:220">
+    <div class="panel"><div class="copy">
+      <h2>Cloth from springs</h2>
+      <p>In CS 184 I built a cloth simulator from a grid of point masses and three kinds of springs, then a path tracer that lights a scene by following rays.</p>
+      <p>This cloth runs on the same idea, live. Scroll to let go of it, and then push it with your cursor or finger.</p>
+      <p class="links"><a class="go" href="https://cal-cs184-student.github.io/hw4-np-writeup/">Cloth simulator write-up</a>
+      <a class="go" href="https://cal-cs184-student.github.io/hw3-np-writeup/">Path tracer write-up</a></p>
+    </div></div>
+  </section>
+
+  <section class="stop" data-stop="splats" style="--h:220">
+    <div class="panel"><div class="copy">
+      <h2>Sorting a cloud into a picture</h2>
+      <p>Gaussian splatting draws a scene as thousands of soft blobs, sorted by depth for every frame. Sort them badly and the picture pops.</p>
+      <p>For our CS 184 final, four of us looked at reusing the hard part of that sort from one frame to the next. This photo is <span id="splat-count">thousands of</span> splats, sorted as you scroll.</p>
+      <p><a class="go" href="https://github.com/Nikko-Adrian-Pacleb/UCB-CS184-FinalProject">CS 184 final project</a></p>
+    </div></div>
+  </section>
+
+  <section class="stop" data-stop="algoviz" style="--h:230">
+    <div class="panel high"><div class="copy">
+      <h2>Algorithms you can watch</h2>
+      <p>AlgoViz grew out of tutoring, where a moving picture explains an algorithm faster than I can. This block is running selection sort.</p>
+      <p><a class="go" href="https://nikko-adrian-pacleb.github.io/AlgoViz/index.html">Open AlgoViz</a></p>
+    </div></div>
+  </section>
+
+  <section class="stop" id="life" data-stop="life" style="--h:420">
+    <div class="panel"><div class="copy">
+      <h2>Away from the keyboard</h2>
+      <p>I take photos, model things in 3D, and practice speaking new languages. These are from Yosemite and around Berkeley.</p>
+    </div></div>
+  </section>
+
+  <section class="stop" id="contact" data-stop="end" style="--h:100">
+    <div class="panel"><div class="copy">
+      <h2>This is the end!</h2>
+      <p>Not of the world, only of my portfolio. If you’d like to work on something together, write to me.</p>
+      <p class="links"><a class="go" href="mailto:pacleb.nikko@gmail.com">pacleb.nikko@gmail.com</a>
+      <a class="go" href="https://www.linkedin.com/in/nikko-adrian-pacleb/">LinkedIn</a>
+      <a class="go" href="https://github.com/Nikko-Adrian-Pacleb">GitHub</a></p>
+      <p class="fine"><a href="classic.html">Read the classic site</a><span id="engine"></span></p>
+    </div></div>
+  </section>
+</main>
+<script type="module" src="js/flight/main.js"></script>
+</body>
 </html>
