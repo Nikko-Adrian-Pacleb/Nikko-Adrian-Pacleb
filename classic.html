@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nikko Adrian Pacleb, classic site</title>
-<meta name="claude:search" content="The calmer version of Nikko Adrian Pacleb's portfolio: a crimson header with Nikko's square portrait and name above a drawn city skyline whose windows light up near the cursor, then about, work history, projects with pictures, photos, and contact details on white. A link leads to the 3D version.">
+<meta name="claude:search" content="The calmer version of Nikko Adrian Pacleb's portfolio, on white. It opens with a photo, the name, and a short introduction, then work history, projects with pictures, photos, and contact details on crimson above a drawn city whose windows light up near the cursor. A link leads to the 3D version.">
 <meta name="description" content="Work, projects, and photos by Nikko Adrian Pacleb, a software engineer studying EECS at UC Berkeley.">
-<meta name="theme-color" content="#b51d1d">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/base.css">
@@ -15,41 +15,32 @@
 <body>
 <a class="skip" href="#about">Skip to content</a>
 
-<header class="top" id="top">
-  <div class="bar">
-    <a class="mark" href="index.html" aria-label="Back to the start page">
-      <svg viewBox="0 0 372 400" aria-hidden="true"><path d="M0 22 43 48V310L0 285ZM54 55 66 62 95 133 155 167V211L120 190 144 250V368L132 361 103 290 43 256V212L79 233 54 172ZM155 113 197 138 241 112V376L197 400 155 375ZM251 105 310 78C345 66 372 85 372 126 372 180 335 245 290 264L251 282Z"/></svg>
-    </a>
-    <nav aria-label="Sections">
-      <a href="#about">About</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#photos">Photos</a><a href="#contact">Contact</a>
-    </nav>
-    <a class="switch" href="3d.html">3D site</a>
-  </div>
-  <div class="intro">
-    <img src="img/nikko.jpg" width="900" height="900" fetchpriority="high" alt="Nikko, smiling slightly, in a dark suit and tie in front of a columned stone building at UC Berkeley.">
-    <div>
-      <h1>Nikko Adrian Pacleb</h1>
-      <p>I write software for machines that have to sense the world: drones, robots, and cameras.</p>
-      <p class="reach"><a href="mailto:pacleb.nikko@gmail.com">Email</a><a href="https://www.linkedin.com/in/nikko-adrian-pacleb/">LinkedIn</a><a href="https://github.com/Nikko-Adrian-Pacleb">GitHub</a></p>
-    </div>
-  </div>
-  <div class="city" id="city" aria-hidden="true"><img src="img/skyline.svg" alt=""></div>
+<header class="bar" id="top">
+  <a class="mark" href="index.html" aria-label="Back to the start page">
+    <svg viewBox="0 0 372 400" aria-hidden="true"><path d="M0 22 43 48V310L0 285ZM54 55 66 62 95 133 155 167V211L120 190 144 250V368L132 361 103 290 43 256V212L79 233 54 172ZM155 113 197 138 241 112V376L197 400 155 375ZM251 105 310 78C345 66 372 85 372 126 372 180 335 245 290 264L251 282Z"/></svg>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#about">About</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#photos">Photos</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="switch" href="3d.html">3D site</a>
 </header>
 
 <main>
   <section class="about" id="about">
+    <img src="img/nikko.jpg" width="1000" height="1500" fetchpriority="high" alt="Nikko in a dark suit and tie, standing in front of a columned stone building at UC Berkeley.">
     <div>
-      <h2>I started at fourteen</h2>
-      <p>I asked my teacher how the older students were making software. She handed me the programs and the lessons, and I haven’t stopped since.</p>
+      <h1>Nikko Adrian Pacleb</h1>
+      <p class="lead">I write software for machines that have to sense the world: drones, robots, and cameras.</p>
+      <p>I started at fourteen, when I asked my teacher how the older students were making software. She handed me the programs and the lessons, and I haven’t stopped since.</p>
       <p>I’m now studying electrical engineering and computer science at UC Berkeley, and I expect to graduate in December 2027. Since September 2026 I’ve been vice president of projects at Business &amp; Software at Berkeley, where I lead four client projects at a time.</p>
       <p>I like work that touches something physical: a sensor being tested, a boat on the bay, a drone finding its way without GPS. Away from the keyboard I take photos, model things in 3D, and practice speaking new languages.</p>
+      <dl>
+        <div><dt>Languages</dt><dd>C++, Python, C#, TypeScript, Java, SQL, Go, MATLAB</dd></div>
+        <div><dt>Vision and learning</dt><dd>PyTorch, OpenCV, Hugging Face, NumPy, pandas</dd></div>
+        <div><dt>Systems</dt><dd>gRPC, Protocol Buffers, OpenTelemetry, Docker, Linux, Grafana, PostgreSQL</dd></div>
+        <div><dt>Web and embedded</dt><dd>React, Next.js, FastAPI, .NET, Arduino, ESP32, Raspberry Pi</dd></div>
+      </dl>
     </div>
-    <dl>
-      <div><dt>Languages</dt><dd>C++, Python, C#, TypeScript, Java, SQL, Go, MATLAB</dd></div>
-      <div><dt>Vision and learning</dt><dd>PyTorch, OpenCV, Hugging Face, NumPy, pandas</dd></div>
-      <div><dt>Systems</dt><dd>gRPC, Protocol Buffers, OpenTelemetry, Docker, Linux, Grafana, PostgreSQL</dd></div>
-      <div><dt>Web and embedded</dt><dd>React, Next.js, FastAPI, .NET, Arduino, ESP32, Raspberry Pi</dd></div>
-    </dl>
   </section>
 
   <section class="work" id="work">
@@ -190,6 +181,7 @@
   <p>Not of the world, only of my portfolio. If you’d like to work on something together, write to me.</p>
   <p class="mail"><a href="mailto:pacleb.nikko@gmail.com">pacleb.nikko@gmail.com</a></p>
   <p class="more"><a href="https://www.linkedin.com/in/nikko-adrian-pacleb/">LinkedIn</a><a href="https://github.com/Nikko-Adrian-Pacleb">GitHub</a><a href="3d.html">Fly through the 3D site</a></p>
+  <div class="city" id="city" aria-hidden="true"><img src="img/skyline.svg" alt="" loading="lazy"></div>
 </footer>
 <script type="module" src="js/classic.js"></script>
 </body>

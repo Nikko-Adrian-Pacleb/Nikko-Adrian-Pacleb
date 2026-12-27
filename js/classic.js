@@ -19,4 +19,4 @@ document.getElementById('gallery').append(...gallery.filter((p) => p.src || show
 // ---------- before and after ----------
 for (const box of document.querySelectorAll('.compare')) box.querySelector('input').addEventListener('input', (e) => box.style.setProperty('--x', e.target.value + '%'))
 
-lightSkyline(document.getElementById('city'), document.getElementById('top'))
+lightSkyline(document.getElementById('city'), document.getElementById('contact'))
