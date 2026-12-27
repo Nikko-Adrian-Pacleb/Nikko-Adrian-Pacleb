@@ -12,20 +12,22 @@ main a,footer a{font-weight:700}
 .bar{display:flex;align-items:center;gap:28px;padding-block:18px;font-weight:650;font-size:16px;position:relative;z-index:2}
 .bar a{text-decoration:none;padding:10px 0}.bar a:hover{text-decoration:underline}
 .bar nav{display:flex;gap:26px;margin-left:auto}
-.intro{position:relative;z-index:1;display:grid;gap:18px;padding-top:clamp(20px,6vh,70px);pointer-events:none}
+.intro{position:relative;z-index:3;display:grid;gap:18px;padding-top:clamp(20px,9vh,96px);pointer-events:none}
 .intro h1{font-size:clamp(46px,7.4vw,118px);font-weight:900;line-height:.9;max-width:8em}
 .intro p{font-size:clamp(17px,1.5vw,21px);max-width:27em}
-.city{position:absolute;inset:27% 0 0;padding:0!important}
+.me{position:absolute;z-index:2;right:6vw;bottom:0;height:83%;aspect-ratio:1000/1379;padding:0!important;pointer-events:none}
+.me::before{content:'';position:absolute;left:50%;bottom:26%;height:76%;aspect-ratio:1;border-radius:50%;translate:-50% 0;background:#d42c2c}
+.me img{position:relative;display:block;height:100%;width:100%;object-fit:contain;object-position:50% 100%}
+.city{position:absolute;inset:30% 0 0;padding:0!important}
 .city svg,.city img{width:100%;height:auto;min-height:100%;display:block;object-fit:cover;object-position:50% 0}
 .city path{transition:opacity .5s}
 
-.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,96px);align-items:center;max-width:1400px;margin-inline:auto;padding-block:clamp(64px,9vw,140px)}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center;max-width:1400px;margin-inline:auto;padding-block:clamp(64px,9vw,140px)}
 .about>*{margin:0}
-.about img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 38%}
 .about>div{display:grid;gap:1.05em}
 .about h2{margin-bottom:.15em}
 .about p{max-width:36em}
-dl{margin:.6em 0 0;border-top:1.5px solid}
+dl{border-top:1.5px solid}
 dl div{display:grid;grid-template-columns:11em minmax(0,1fr);gap:4px 20px;padding:11px 0;border-bottom:1.5px solid #140d0d26}
 dt{font-weight:700}dd{margin:0}
 
@@ -78,12 +80,13 @@ footer p{max-width:34em}
 .more a,.mail a{padding:8px 0}
 
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
-  .wide>img,.grid img,.about>img{animation:settle linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+  .wide>img,.grid img{animation:settle linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
   @keyframes settle{from{clip-path:inset(14% 0 0 0);translate:0 26px}to{clip-path:inset(0);translate:0 0}}
 }}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.city path{transition:none}}
 @media (max-width:1000px){
   .bar nav{gap:18px}
+  .about{grid-template-columns:minmax(0,1fr)}
   .work article{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
   .work .shots{grid-column:2}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -92,12 +95,19 @@ footer p{max-width:34em}
 @media (max-width:760px){
   body{font-size:16px}
   .bar nav{display:none}.bar .switch{margin-left:auto}.bar{padding-block:12px}
-  .top{min-height:min(92svh,760px)}
-  .city{top:40%}
   .about,.wide,.wide:nth-of-type(even),.work article{grid-template-columns:minmax(0,1fr)}
   .wide:nth-of-type(even)>:first-child{order:0}
   .work .shots{grid-column:auto}
   dl div{grid-template-columns:minmax(0,1fr)}
   #gallery figure{flex-basis:calc(var(--r)*170px)}
 }
+@media (max-aspect-ratio:1/1){
+  .top{height:clamp(600px,96svh,1100px);min-height:0}
+  .intro{padding-top:14px;gap:12px}
+  .intro h1{font-size:min(11.5vw,84px)}
+  .city{top:58%}
+  .me{position:relative;right:auto;flex:1 1 0;min-height:0;height:auto;width:100%;aspect-ratio:auto;max-height:122vw;margin-top:auto;translate:0 1px}
+  .me::before{bottom:24%}
+}
+@media (max-height:460px) and (min-aspect-ratio:1/1){.top{min-height:max(100svh,330px)}.intro{padding-top:6px;gap:10px}.intro h1{font-size:7vw}.intro p{max-width:20em;font-size:15px}}
 @media (max-width:480px){.grid,.grid.two,.grid.two article{grid-template-columns:minmax(0,1fr)}.grid.two img{grid-row:auto;margin-bottom:14px}.grid img{aspect-ratio:3/2}}
