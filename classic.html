@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nikko Adrian Pacleb, classic site</title>
-<meta name="claude:search" content="The calmer version of Nikko Adrian Pacleb's portfolio, on white. It opens with a photo, the name, and a short introduction, then work history, projects with pictures, photos, and contact details on crimson above a drawn city whose windows light up near the cursor. A link leads to the 3D version.">
+<title>Nikko Adrian Pacleb, Software Engineer</title>
+<meta name="claude:search" content="The classic version of Nikko Adrian Pacleb's portfolio. It opens with a photo, role, and short introduction, then two selected projects with a before and after slider and a video, work history, skills linked to examples, more projects, photos, and contact details above a drawn city whose windows light up near the cursor. A link leads to the 3D version.">
 <meta name="description" content="Work, projects, and photos by Nikko Adrian Pacleb, a software engineer who builds software and AI tools for space, energy, e-commerce, and manufacturing.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
@@ -20,7 +20,7 @@
     <svg viewBox="0 0 372 400" aria-hidden="true"><path d="M0 22 43 48V310L0 285ZM54 55 66 62 95 133 155 167V211L120 190 144 250V368L132 361 103 290 43 256V212L79 233 54 172ZM155 113 197 138 241 112V376L197 400 155 375ZM251 105 310 78C345 66 372 85 372 126 372 180 335 245 290 264L251 282Z"/></svg>
   </a>
   <nav aria-label="Sections">
-    <a href="#about">About</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#photos">Photos</a><a href="#contact">Contact</a>
+    <a href="#projects">Projects</a><a href="#work">Work</a><a class="more-room" href="#skills">Skills</a><a class="more-room" href="#photos">Photos</a><a href="#contact">Contact</a>
   </nav>
   <a class="switch" href="3d.html">3D site</a>
 </header>
@@ -28,161 +28,234 @@
 <main>
   <section class="about" id="about">
     <img src="img/nikko.jpg" width="1000" height="1500" fetchpriority="high" alt="Nikko in a dark suit and tie, standing in front of a columned stone building at UC Berkeley.">
-    <div>
+    <div class="who">
       <h1>Nikko Adrian Pacleb</h1>
-      <p class="lead">I build software for very different fields: space missions, energy, <span class="nb">e-commerce,</span> and manufacturing. Much of it runs on AI.</p>
-      <p>I started at fourteen, when I asked my teacher how the older students were making software. She handed me the programs and the lessons, and I haven’t stopped since.</p>
-      <p>At NASA’s Jet Propulsion Laboratory I worked on software for robotic missions, then built search that lets engineers ask mission documents a question in plain language. At SLB I shipped an app where AI agents build the screen as you use it. For Coupang, my team turned product photos into listings with vision models, and at EMCORE I now use machine learning to predict how sensors will test.</p>
-      <p>I study electrical engineering and computer science at UC Berkeley and expect to graduate in December 2027. Software is my focus, and the electrical side helps when code has to run on real hardware, like an autonomous drone or sailboat. I’m also vice president of projects at Business &amp; Software at Berkeley, where I lead four client projects at a time.</p>
-      <p>Away from the keyboard I take photos, model things in 3D, and practice speaking new languages.</p>
-      <dl>
-        <div><dt>Languages</dt><dd>Python, TypeScript, C++, C#, Java, SQL, Go, MATLAB</dd></div>
-        <div><dt>AI and data</dt><dd>PyTorch, Hugging Face, LangChain, RAG, OpenCV, pandas, NumPy</dd></div>
-        <div><dt>Web and apps</dt><dd>React, Next.js, Node.js, FastAPI, Flask, .NET</dd></div>
-        <div><dt>Systems</dt><dd>gRPC, Docker, Linux, PostgreSQL, OpenTelemetry, Grafana</dd></div>
-        <div><dt>Hardware</dt><dd>Raspberry Pi, Arduino, ESP32</dd></div>
-      </dl>
+      <p class="role">Software engineer</p>
+      <p class="degree">EECS at UC Berkeley, expected December 2027</p>
+    </div>
+    <div class="pitch">
+      <p class="lead">I build software and AI tools that make complex systems easier to understand.</p>
+      <p>My work has covered space missions, energy, <span class="nb">e-commerce,</span> and manufacturing. At NASA’s Jet Propulsion Laboratory I built search that lets engineers ask mission documents a question in plain language. At UC Berkeley I built the telemetry that lets a team on shore watch and replay autonomous sailboat missions.</p>
+      <p class="links"><a href="#projects">See projects</a><a href="mailto:pacleb.nikko@gmail.com">Email me</a><a href="https://www.linkedin.com/in/nikko-adrian-pacleb/">LinkedIn</a><a href="https://github.com/Nikko-Adrian-Pacleb">GitHub</a></p>
     </div>
   </section>
 
+  <section class="projects selected" id="projects">
+    <h2>Selected projects</h2>
+    <article class="wide tall" id="renderdistill">
+      <div class="media">
+        <figure>
+          <div class="compare">
+            <img src="img/projects/train-distilled.jpg" width="960" height="534" loading="lazy" alt="A green locomotive rendered from retrained splats, with crisp dark machinery under the body.">
+            <img class="over" src="img/projects/train-3dgs.jpg" width="960" height="534" loading="lazy" alt="The same view from standard Gaussian splatting, washed out by a white haze.">
+            <span>Standard splatting</span><span>RenderDistill</span>
+            <input type="range" min="0" max="100" value="50" aria-label="Compare standard splatting with RenderDistill">
+          </div>
+          <figcaption>One frame, before and after retraining. Drag the handle or use the arrow keys to compare.</figcaption>
+        </figure>
+        <figure>
+          <div class="clip">
+            <video src="video/train-side-by-side.mp4" poster="img/projects/train-clip.jpg" width="1240" height="534" controls muted loop playsinline preload="none" aria-label="The locomotive filmed along one camera path, standard splatting on the left and RenderDistill on the right."></video>
+            <span>Standard splatting</span><span>RenderDistill</span>
+          </div>
+          <figcaption>The same camera path in both. Watch the blue panel to the left of the vent. In standard splatting, dark smudges sit on it and then fade as the camera moves.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <h3>RenderDistill</h3>
+        <p class="sub">Gaussian splats that pop less as the camera moves</p>
+        <p class="when">CS 184 final project, team of four<br>November to December 2026</p>
+        <p>Gaussian splatting draws a photographed scene in real time, but it sorts its soft blobs only roughly. Colors bleed, and they pop as the camera moves. A slower renderer called StopThePop fixes this by sorting more carefully on every frame.</p>
+        <p>We used StopThePop as the reference and retrained existing scenes so the fast renderer comes closer to it. The extra work happens once, in training. Each frame is still drawn by the standard renderer.</p>
+        <p><b>Result.</b> On camera views held out of training, our renders were closer to StopThePop than to standard splatting in all eight scenes. They scored 31 to 46 dB against StopThePop and 26 to 37 dB against standard splatting (PSNR, where higher means a closer match).</p>
+        <p><b>My part.</b> I implemented and tested the retraining with Raymond Tsao, analyzed the blending errors, and helped write the method section. Ria Jain and Noah Steigler were also on the team.</p>
+        <p><a href="https://raymond112514.github.io/CS284-Final/#final">RenderDistill paper and results</a></p>
+      </div>
+    </article>
+    <article class="wide" id="orama">
+      <figure>
+        <a href="img/projects/orama.jpg" aria-label="Open the drone drawing at full size"><picture>
+          <source media="(max-width:560px)" srcset="img/projects/orama-phone.jpg" width="880" height="760">
+          <img src="img/projects/orama.jpg" width="1200" height="800" loading="lazy" alt="An exploded drawing of the drone above a crimson city. From top to bottom: LiDAR, Raspberry Pi 5, flight controller, generative-design arms, time-of-flight sensors, and battery.">
+        </picture></a>
+        <figcaption>A drawing of the design. The arms come from the project’s CAD.</figcaption>
+      </figure>
+      <div>
+        <h3>Project Orama</h3>
+        <p class="sub">A drone designed to navigate without GPS</p>
+        <p class="when">Founder and lead<br>April to August 2025</p>
+        <p>Instead of GPS, the design finds its way with what the drone can see and measure:</p>
+        <ol class="path"><li>Cameras, LiDAR, and time-of-flight sensors</li><li>OpenCV perception</li><li>C++ flight controller</li><li>Motors</li></ol>
+        <p><b>Testing.</b> The project includes test code for the LiDAR, distance sensors, and motor controllers, and a four-motor stand built for tuning the flight controller.</p>
+        <p><b>My part.</b> I founded and led the team, wrote the OpenCV perception, and designed how the sensors connect to the flight controller and motors.</p>
+        <p><a href="https://github.com/Nikko-Adrian-Pacleb/ProjectOrama-AutonomousVisionDrone">Project Orama code and CAD</a></p>
+        <div class="shots" data-work="orama"></div>
+      </div>
+    </article>
+  </section>
+
   <section class="work" id="work">
-    <h2>Work</h2>
-    <article>
+    <h2>Work and leadership</h2>
+    <article id="emcore">
       <div><h3>EMCORE</h3><p class="when">Engineering intern, R&amp;D and manufacturing<br>Since November 2026, Concord</p></div>
-      <p>I use machine learning on build and test data to predict how inertial sensors will perform, and I’m building the dashboard that tracks which parts go into which units.</p>
+      <div>
+        <p>I train models on build and test data to predict how a motion sensor will test. The goal is to help engineers choose which parts to pair. That matching step is still ahead.</p>
+        <p>Separately, I’m building the dashboard, in C# and SQL, that tracks which parts go into which units.</p>
+      </div>
       <div class="shots" data-work="emcore"></div>
     </article>
-    <article>
+    <article id="coupang">
       <div><h3>Coupang</h3><p class="when">Software engineer intern, through Business &amp; Software at Berkeley<br>September to December 2026, Berkeley</p></div>
-      <p>We built a pipeline that turns product photos and seller notes into structured listings, and tested small vision models that run locally against larger hosted ones.</p>
+      <div>
+        <p>Our Berkeley team built a pipeline that turns product photos and seller notes into structured listings.</p>
+        <p>I worked on the pipeline and compared small vision models that run locally with a larger hosted one. The local models cost much less to run and left less to review by hand.</p>
+      </div>
       <div class="shots" data-work="coupang"></div>
     </article>
-    <article>
+    <article id="leadership">
+      <div><h3>Business &amp; Software at Berkeley</h3><p class="when">Vice president of projects<br>Since September 2026, Berkeley</p></div>
+      <div>
+        <p>I lead four client projects at a time. I staff each team by technical background, and I review its scope at the start and its work before delivery.</p>
+      </div>
+    </article>
+    <article id="slb">
       <div><h3>SLB</h3><p class="when">Software engineering intern<br>May to August 2026, Sunnyvale</p></div>
-      <p>I shipped a React application whose interface is generated as you use it, and the component framework that lets AI agents add, edit, and draw parts of the screen at runtime.</p>
+      <div>
+        <p>I shipped a React app that helps SLB’s innovation center explore years of its own technology data. As someone asks for things, an AI agent adds and changes parts of the screen to answer.</p>
+        <p>I designed the parts as one shared set of components, so the app and the agents build screens from the same pieces.</p>
+      </div>
       <div class="shots" data-work="slb"></div>
     </article>
-    <article>
+    <article id="sailboat">
       <div><h3>UC Berkeley sailing drones</h3><p class="when">Controls and embedded software researcher<br>September to December 2025, Berkeley</p></div>
-      <p>I built the telemetry for autonomous sailboats from end to end: a microcontroller and radio on the boat, a Raspberry Pi on shore, and live charts for watching a mission or replaying it.</p>
+      <div>
+        <p>I built the telemetry for autonomous sailboats from end to end, so a team on shore can watch a mission live or replay it later.</p>
+        <ol class="path"><li>Microcontroller and radio on the boat</li><li>Raspberry Pi on shore</li><li>Live charts and replay</li></ol>
+        <p>I designed the message format so one pipeline can serve several boats with different sensors, even over a radio link that drops out.</p>
+      </div>
       <div class="shots" data-work="sailboat"></div>
     </article>
-    <article>
+    <article id="jpl">
       <div><h3>NASA Jet Propulsion Laboratory</h3><p class="when">Software, then systems engineering intern<br>February to August 2025, La Cañada Flintridge</p></div>
-      <p>I worked on RSVP-Lite, ground-station and visualization software for robotic missions, and on the logging behind it. Then I built search that lets engineers put questions to mission documents in plain language.</p>
+      <div>
+        <p>I built search that lets engineers ask mission and engineering documents a question in plain language.</p>
+        <p>Before that, I added features to RSVP-Lite, ground-station and visualization software for robotic missions, and built the Python pipeline that makes its logs searchable for debugging.</p>
+      </div>
       <div class="shots" data-work="jpl"></div>
     </article>
   </section>
 
-  <section class="projects" id="projects">
-    <h2>Projects</h2>
-    <article class="wide">
-      <img src="img/projects/orama.jpg" width="1200" height="900" loading="lazy" alt="An exploded view of the drone, from the LiDAR on top to the battery underneath, above a crimson city.">
-      <div>
-        <h3>Project Orama</h3>
-        <p class="when">Founder and lead<br>April to August 2025</p>
-        <p>An autonomous drone that navigates without GPS. I founded and led the team, wrote the OpenCV perception that feeds a real-time C++ flight controller, and designed how the cameras, LiDAR, and time-of-flight sensors talk to the motors.</p>
-        <p><a href="https://github.com/Nikko-Adrian-Pacleb/ProjectOrama-AutonomousVisionDrone">Code and CAD on GitHub</a></p>
-        <div class="shots" data-work="orama"></div>
-      </div>
-    </article>
-    <article class="wide">
-      <div class="compare">
-        <img src="img/projects/train-distilled.jpg" width="960" height="534" loading="lazy" alt="A green locomotive rendered from retrained splats, with crisp dark machinery under the body.">
-        <img class="over" src="img/projects/train-3dgs.jpg" width="960" height="534" loading="lazy" alt="The same view from standard Gaussian splatting, washed out by a white haze.">
-        <span>Standard splatting</span><span>RenderDistill</span>
-        <input type="range" min="0" max="100" value="50" aria-label="Compare standard splatting with RenderDistill">
-      </div>
-      <div>
-        <h3>RenderDistill, Gaussian splats that pop less</h3>
-        <p class="when">CS 184 final project<br>November to December 2026</p>
-        <p>Real-time Gaussian splatting sorts its soft blobs only roughly, so colors bleed and pop as the camera moves. StopThePop sorts them far more carefully, but every frame takes longer. We used it as a teacher and retrained existing scenes until the fast renderer matched it, with no extra cost per frame.</p>
-        <p>On all eight scenes we tested, the result landed much closer to StopThePop than to standard splatting. I built and tested the training with my team, analyzed the blending errors, and helped write the method section. Made with Raymond Tsao, Ria Jain, and Noah Steigler.</p>
-        <p><a href="https://raymond112514.github.io/CS284-Final/#final">Paper, videos, and results</a></p>
-      </div>
-    </article>
-    <article class="wide">
-      <img src="img/projects/sandevistan.jpg" width="1200" height="900" loading="lazy" alt="A drone crossing a green sky with a long rainbow of afterimages behind it.">
+  <section class="skills" id="skills">
+    <h2>Skills</h2>
+    <div class="proof">
+      <div><h3>AI applications</h3><p><a href="#jpl">Plain-language document search at NASA JPL</a><a href="#slb">Screens that AI agents build at SLB</a></p></div>
+      <div><h3>Machine learning</h3><p><a href="#emcore">Sensor test prediction at EMCORE</a><a href="#coupang">Local vision models for Coupang</a><a href="#flow">Flow matching from scratch</a></p></div>
+      <div><h3>Interface engineering</h3><p><a href="#slb">React components at SLB</a><a href="#algoviz">Step-through lessons in AlgoViz</a></p></div>
+      <div><h3>Data and telemetry</h3><p><a href="#sailboat">Live and replayed sailing missions</a><a href="#jpl">Searchable mission logs at NASA JPL</a></p></div>
+      <div><h3>Computer vision</h3><p><a href="#sandevistan">Live video effects in the Sandevistan</a><a href="#orama">OpenCV perception in Orama</a><a href="#panoramas">Automatic panoramas</a></p></div>
+      <div><h3>Graphics and rendering</h3><p><a href="#renderdistill">Splat retraining in RenderDistill</a><a href="#pathtracer">Path tracer</a><a href="#cloth">Cloth simulator</a></p></div>
+    </div>
+    <h3 class="course">Tools</h3>
+    <dl>
+      <div><dt>Languages</dt><dd>Python, TypeScript, C++, C#, Java, SQL, Go, MATLAB</dd></div>
+      <div><dt>AI and data</dt><dd>PyTorch, Hugging Face, LangChain, RAG, OpenCV, pandas, NumPy</dd></div>
+      <div><dt>Web and apps</dt><dd>React, Next.js, Node.js, FastAPI, Flask, .NET</dd></div>
+      <div><dt>Systems</dt><dd>gRPC, Docker, Linux, PostgreSQL, OpenTelemetry, Grafana</dd></div>
+      <div><dt>Hardware</dt><dd>Raspberry Pi, Arduino, ESP32</dd></div>
+    </dl>
+  </section>
+
+  <section class="projects" id="more">
+    <h2>More projects</h2>
+    <article class="wide" id="sandevistan">
+      <figure>
+        <img src="img/projects/sandevistan-run.jpg" width="1200" height="1058" loading="lazy" alt="Two frames of the finished effect. A person runs across a room graded neon green, and a rainbow of afterimages stays behind them, longer in the second frame.">
+        <figcaption>Two moments from one run. The trail stays where the runner was.</figcaption>
+      </figure>
       <div>
         <h3>Recreating the Sandevistan</h3>
-        <p class="when">CS 180 final project<br>November to December 2026</p>
-        <p>A person is cut out of live video and leaves a trail of neon afterimages, and the trail stays pinned to the room while the camera moves. It runs on a webcam or on recorded clips. Made with Victor Li, Howard Yao, and Eric Vo.</p>
-        <p><a href="https://nikko-adrian-pacleb.github.io/CS180-FinalProject/">Project page and videos</a></p>
+        <p class="sub">Live video afterimages that stay in the room</p>
+        <p class="when">CS 180 final project, team of four<br>November to December 2026</p>
+        <p>In <cite>Cyberpunk: Edgerunners</cite>, the Sandevistan lets its user move so fast that they leave a neon trail. We made the effect automatic, on a webcam or on recorded clips.</p>
+        <p>The program cuts the person out of every frame, then tracks corners in the background to measure how the camera moved. It moves the whole trail to match, so the trail stays put in the room.</p>
+        <p>Made with Victor Li, Howard Yao, and Eric Vo.</p>
+        <p><a href="https://nikko-adrian-pacleb.github.io/CS180-FinalProject/">Sandevistan videos and live demo</a></p>
       </div>
     </article>
 
-    <h3 class="course">More from CS 180, computer vision and computational photography</h3>
+    <h3 class="course">Computer vision and photography <small>CS 180, September to November 2026</small></h3>
     <div class="grid">
-      <article>
-        <img src="img/projects/plates.jpg" width="1200" height="900" loading="lazy" alt="Red, green and blue copies of a church interior sliding toward each other.">
+      <article id="plates">
+        <img src="img/projects/plates-aligned.jpg" width="960" height="720" loading="lazy" alt="A melon stall photographed in the early 1900s. On the left the color layers are far apart; on the right they line up into a clean color photo.">
         <h4>Colorizing glass plates</h4>
-        <p class="when">September 2026</p>
-        <p>Lines up the red, green, and blue exposures Sergei Prokudin-Gorskii shot in the early 1900s, coarse to fine, into color photographs.</p>
-        <a href="https://nikko-adrian-pacleb.github.io/CS180-Projects/1/index.html">Write-up</a>
+        <p>Sergei Prokudin-Gorskii shot each scene three times, through red, green, and blue filters. My code finds the shift between them on a small copy first, then refines it. Here the red layer was 178 pixels off.</p>
+        <a href="https://nikko-adrian-pacleb.github.io/CS180-Projects/1/index.html">Glass plate results</a>
       </article>
-      <article>
+      <article id="panoramas">
+        <img src="img/projects/street-stitch.jpg" width="960" height="720" loading="lazy" alt="Two overlapping photos of a street under a pink sky, next to the single wider photo stitched from them.">
+        <h4>Automatic panoramas</h4>
+        <p>The two photos on the left became the one on the right. My code matches corners between them, throws out the matches that disagree, and blends the seam.</p>
+        <a href="https://nikko-adrian-pacleb.github.io/CS180-Projects/4/index.html">Panorama results</a>
+      </article>
+      <article id="blending">
         <img src="img/photos/campanile-blend.jpg" width="768" height="1024" loading="lazy" alt="The Campanile with day on the left fading into night on the right.">
         <h4>Filters and frequencies</h4>
-        <p class="when">September 2026</p>
-        <p>Hybrid images and multiresolution blending, including one Campanile that is half day and half night.</p>
-        <a href="https://nikko-adrian-pacleb.github.io/CS180-Projects/2/index.html">Write-up</a>
+        <p>One Campanile, half day and half night. The sky blends over a wide band and the fine detail over a narrow one, so there’s no seam in the sky.</p>
+        <a href="https://nikko-adrian-pacleb.github.io/CS180-Projects/2/index.html">Blending results</a>
       </article>
-      <article>
-        <img src="img/projects/flow-anagram.jpg" width="766" height="370" loading="lazy" alt="An oil painting of an old man that shows people around a campfire when turned upside down.">
+      <article id="flow">
+        <img src="img/projects/flow-anagram.jpg" width="766" height="370" loading="lazy" alt="An oil painting of an old man, next to the same painting upside down, which shows people around a campfire.">
         <h4>Flow models</h4>
-        <p class="when">October 2026</p>
-        <p>Flow matching trained from scratch, and visual anagrams: an old man who becomes a campfire when you turn the picture over.</p>
-        <a href="https://nikko-adrian-pacleb.github.io/CS180-Projects/3/index.html">Write-up</a>
-      </article>
-      <article>
-        <img src="img/photos/pink-street.jpg" width="1134" height="1142" loading="lazy" alt="A street crossing under a pink sky, stitched from two photos.">
-        <h4>Automatic panoramas</h4>
-        <p class="when">October to November 2026</p>
-        <p>Finds matching corners between overlapping photos, works out how the camera turned, and stitches them together.</p>
-        <a href="https://nikko-adrian-pacleb.github.io/CS180-Projects/4/index.html">Write-up</a>
+        <p>An old man who becomes a campfire when you turn the picture over, made by steering an image model with two prompts at once. I also trained a small flow model from scratch.</p>
+        <a href="https://nikko-adrian-pacleb.github.io/CS180-Projects/3/index.html">Flow model results</a>
       </article>
     </div>
 
-    <h3 class="course">More from CS 184, computer graphics and imaging</h3>
+    <h3 class="course">Rendering and simulation <small>CS 184, October to November 2026</small></h3>
     <div class="grid two">
-      <article>
-        <img src="img/projects/pathtracer-bunny.jpg" width="468" height="348" loading="lazy" alt="A white rabbit in a box with one red and one blue wall, lit from above.">
+      <article id="pathtracer">
+        <img src="img/projects/pathtracer-samples.jpg" width="928" height="344" loading="lazy" alt="A white rabbit in a lit box, next to a map of the same scene where the ceiling and the rabbit's shaded side are red and the lit walls are blue.">
         <h4>Path tracer</h4>
-        <p class="when">October to November 2026</p>
-        <p>Follows light around a scene ray by ray, with a tree of bounding boxes for speed and extra samples only where the picture is still noisy.</p>
-        <a href="https://cal-cs184-student.github.io/hw3-np-writeup/">Write-up</a>
+        <p>It follows light around a scene ray by ray and stops early where a pixel has settled. The map shows where the work went. Lit walls finished fast (blue), while the ceiling and the shadows, lit mostly by bounced light, took the most samples (red).</p>
+        <a href="https://cal-cs184-student.github.io/hw3-np-writeup/">Path tracer results</a>
       </article>
-      <article>
+      <article id="cloth">
         <img src="img/projects/cloth-campanile.jpg" width="440" height="430" loading="lazy" alt="A cloth printed with the Campanile draped over a sphere.">
         <h4>Cloth simulator</h4>
-        <p class="when">November 2026</p>
-        <p>Point masses and springs that drape, fold, and collide, drawn with shaders I wrote for lighting, bumps, and reflections.</p>
-        <a href="https://cal-cs184-student.github.io/hw4-np-writeup/">Write-up</a>
+        <p>A grid of points and springs that drapes and folds without passing through itself. Checking every pair of points would be too slow, so each point only checks others in the same small box of space.</p>
+        <a href="https://cal-cs184-student.github.io/hw4-np-writeup/">Cloth simulation notes</a>
       </article>
     </div>
 
-    <article class="wide last">
-      <img src="img/projects/algoviz.jpg" width="1200" height="900" loading="lazy" alt="A row of towers part of the way through being sorted by height.">
+    <article class="wide last" id="algoviz">
+      <figure>
+        <img src="img/projects/algoviz-bubble.png" width="1200" height="667" loading="lazy" alt="Ten bars hanging from the top of the screen, partway through a sort. One is red and two neighbors are dark green.">
+        <figcaption>Bubble sort, partway through. The two dark bars are being compared, and the red one is already in place.</figcaption>
+      </figure>
       <div>
         <h3>AlgoViz</h3>
+        <p class="sub">Algorithms you can step through</p>
         <p class="when">April 2023</p>
-        <p>Interactive pictures of how algorithms work, made with D3 for students I was tutoring. It also has a few small drawing apps and games.</p>
-        <p><a href="https://nikko-adrian-pacleb.github.io/AlgoViz/index.html">Open AlgoViz</a></p>
+        <p>When I was fourteen, I asked my teacher how the older students were making software. She handed me the programs and the lessons, and I haven’t stopped since.</p>
+        <p>Years later I was the one tutoring. I built AlgoViz in D3 so my students could go through an algorithm one move at a time.</p>
+        <p><a href="https://nikko-adrian-pacleb.github.io/AlgoViz/algorithm/sort/index.html">AlgoViz sorting lessons</a></p>
       </div>
     </article>
   </section>
 
   <section class="photos" id="photos">
     <h2>Photos</h2>
+    <p>Away from the keyboard I take photos, model things in 3D, and practice speaking new languages.</p>
     <div id="gallery"></div>
   </section>
 </main>
 
 <footer id="contact">
-  <h2>This is the end!</h2>
-  <p>Not of the world, only of my portfolio. If you’d like to work on something together, write to me.</p>
+  <h2>Let’s talk about what you’re building.</h2>
+  <p>If you’re working on AI, robotics, or a tool for engineers, I’d like to hear about it.</p>
   <p class="mail"><a href="mailto:pacleb.nikko@gmail.com">pacleb.nikko@gmail.com</a></p>
   <p class="more"><a href="https://www.linkedin.com/in/nikko-adrian-pacleb/">LinkedIn</a><a href="https://github.com/Nikko-Adrian-Pacleb">GitHub</a><a href="3d.html">Fly through the 3D site</a></p>
+  <p class="joke">This is the end! Not of the world, only of my portfolio.</p>
   <div class="city" id="city" aria-hidden="true"><img src="img/skyline.svg" alt="" loading="lazy"></div>
 </footer>
 <script type="module" src="js/classic.js"></script>

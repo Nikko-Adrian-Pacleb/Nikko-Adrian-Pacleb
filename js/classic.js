@@ -12,11 +12,15 @@ document.getElementById('gallery').append(...gallery.filter((p) => p.src || show
   const pic = slot(p)
   pic.style.aspectRatio = `${p.width} / ${p.height}`
   const f = el('figure', {}, pic); if (p.src) f.append(el('figcaption', { textContent: p.caption }))
+  if (p.src && p.link) f.lastChild.append(el('a', { href: p.link, textContent: p.linkText }))
   f.style.setProperty('--r', p.width / p.height)
   return f
 }))
 
 // ---------- before and after ----------
-for (const box of document.querySelectorAll('.compare')) box.querySelector('input').addEventListener('input', (e) => box.style.setProperty('--x', e.target.value + '%'))
+for (const box of document.querySelectorAll('.compare')) {
+  const range = box.querySelector('input'), set = () => box.style.setProperty('--n', range.value)
+  range.addEventListener('input', set); set()
+}
 
 lightSkyline(document.getElementById('city'), document.getElementById('contact'))
