@@ -19,7 +19,7 @@ main a,footer a{font-weight:700}
 .about>div{display:grid;gap:1.05em;max-width:760px}
 .about h1{font-size:clamp(40px,5.2vw,76px);font-weight:900;line-height:.94}
 .about p{max-width:36em}
-.about .lead{font-size:clamp(19px,1.6vw,23px);line-height:1.4;font-weight:600;max-width:27em}
+.about .lead{font-size:clamp(19px,1.6vw,23px);line-height:1.4;font-weight:600;max-width:27em;text-wrap:balance}
 dl{margin:.6em 0 0;border-top:1.5px solid}
 dl div{display:grid;grid-template-columns:11em minmax(0,1fr);gap:4px 20px;padding:11px 0;border-bottom:1.5px solid #140d0d26}
 dt{font-weight:700}dd{margin:0}

@@ -8,6 +8,7 @@ h1,h2,h3,p,figure,ul{margin:0}
 h1,h2,h3{font-weight:800;font-stretch:112%;line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
 p{text-wrap:pretty}
 a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:.08em}
+.nb{white-space:nowrap}
 img{max-width:100%;height:auto;display:block}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
 .skip{position:absolute;left:-999px;top:0;z-index:20;padding:12px 18px;background:#fff;color:var(--ink)}
