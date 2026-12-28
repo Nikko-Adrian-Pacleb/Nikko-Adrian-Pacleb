@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nikko Adrian Pacleb, Software and AI Engineer</title>
-<meta name="claude:search" content="The classic version of Nikko Adrian Pacleb's portfolio. It opens with a photo, role, and short introduction, then two selected projects with a before and after slider and a video, work history, skills linked to examples, more projects, photos, and contact details above a drawn city whose windows light up near the cursor. A link leads to the 3D version.">
-<meta name="description" content="Work, projects, and photos by Nikko Adrian Pacleb, a software and AI engineer who builds for space, energy, e-commerce, and manufacturing.">
+<meta name="claude:search" content="The classic version of Nikko Adrian Pacleb's portfolio. It opens with a photo, role, and short introduction. Experience follows, with a drawn diagram for each of six roles, led by NASA JPL and SLB. Then come two selected projects with a before and after slider and a video, skills linked to examples, more projects, photography, and contact details above a drawn city whose windows light up near the cursor. A link leads to the 3D version.">
+<meta name="description" content="Experience, projects, and photography by Nikko Adrian Pacleb, a software and AI engineer who builds for space, energy, e-commerce, and manufacturing.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -20,7 +20,7 @@
     <svg viewBox="0 0 372 400" aria-hidden="true"><path d="M0 22 43 48V310L0 285ZM54 55 66 62 95 133 155 167V211L120 190 144 250V368L132 361 103 290 43 256V212L79 233 54 172ZM155 113 197 138 241 112V376L197 400 155 375ZM251 105 310 78C345 66 372 85 372 126 372 180 335 245 290 264L251 282Z"/></svg>
   </a>
   <nav aria-label="Sections">
-    <a href="#projects">Projects</a><a href="#work">Work</a><a class="more-room" href="#skills">Skills</a><a class="more-room" href="#photos">Photos</a><a href="#contact">Contact</a>
+    <a href="#work">Experience</a><a href="#projects">Projects</a><a class="more-room" href="#skills">Skills</a><a class="more-room" href="#photos">Photography</a><a href="#contact">Contact</a>
   </nav>
   <a class="switch" href="3d.html">3D site</a>
 </header>
@@ -35,10 +35,114 @@
     </div>
     <div class="pitch">
       <p class="lead">I build software and AI systems for space, energy, <span class="nb">e-commerce,</span> and manufacturing.</p>
-      <p>At <a href="#jpl">NASA’s Jet Propulsion Laboratory</a>, I built the part of an AI pipeline that takes the technology gaps NASA needs to close and finds technologies that could fill them. I’m named on the project’s pending patent.</p>
-      <p>At <a href="#slb">SLB</a>, I shipped an app that AI agents build and change on screen while someone is using it.</p>
-      <p class="links"><a class="main" href="#projects">See projects</a><a href="mailto:pacleb.nikko@gmail.com">Email me</a><a href="https://www.linkedin.com/in/nikko-adrian-pacleb/">LinkedIn</a><a href="https://github.com/Nikko-Adrian-Pacleb">GitHub</a></p>
+      <p>At <a href="#jpl">NASA JPL</a>, I built a tool that matches NASA technology needs with capabilities from past missions. At <a href="#slb">SLB</a>, I shipped a React app that lets AI agents update the interface as people explore technology data.</p>
+      <p class="links"><a class="main" href="#work">View experience</a><a href="mailto:pacleb.nikko@gmail.com">Email me</a><a href="https://www.linkedin.com/in/nikko-adrian-pacleb/">LinkedIn</a><a href="https://github.com/Nikko-Adrian-Pacleb">GitHub</a></p>
     </div>
+  </section>
+
+  <!-- Experience. Each graphic is a file in img/experience/. To swap one, replace that file, or point
+       its <img> at a new one and update width, height, alt, and the caption. The NASA JPL and SLB graphics
+       also have a phone version in their <source> line; delete that line to use one image everywhere.
+       Photos listed under `work` in js/photos.js still show up below the text of the matching role. -->
+  <section class="work" id="work">
+    <h2>Experience</h2>
+
+    <article class="lead-role" id="jpl">
+      <h3>NASA Jet Propulsion Laboratory</h3>
+      <figure>
+        <picture>
+          <source media="(max-width:900px)" srcset="img/experience/jpl-matching-phone.svg" width="360" height="560">
+          <img src="img/experience/jpl-matching.svg" width="1280" height="540" alt="Diagram. NASA needs on the left are joined through a grid of small windows to mission capabilities on the right. Landing safely on rough ground meets terrain-relative navigation, sending more data from deep space meets laser communications, and making oxygen on Mars meets oxygen from carbon dioxide.">
+        </picture>
+        <figcaption>An illustration with well-known public missions, not project results. Needs and capabilities with similar meanings land close together.</figcaption>
+      </figure>
+      <div class="stint">
+        <p class="when"><b>Systems Engineering Intern</b><br>May to August&nbsp;2025, La&nbsp;Cañada&nbsp;Flintridge</p>
+        <h4>REIMAGINE: AI-assisted mission planning</h4>
+        <p>Our team developed REIMAGINE, a modular AI-assisted workflow that helps systems engineers explore and evaluate early space mission concepts. Its seven modules connect mission ideation, requirements, concept refinement, structured optimization, and interactive analysis, all under human oversight.</p>
+        <p><b>My part.</b> I built the technology-matching component in the first module. It uses text embeddings to identify how capabilities from previous JPL missions could address NASA’s technology needs.</p>
+        <p>I also built search that lets engineers ask mission and engineering documents a question in plain language.</p>
+      </div>
+      <div class="credit">
+        <p class="paper">REIMAGINE: A Modular AI-Assisted Early Mission Formulation Process</p>
+        <p><cite>Journal of Aerospace Information Systems</cite></p>
+        <p>Accepted for publication as a technical note. I’m a co-author.</p>
+        <p class="patent">A patent application for REIMAGINE is pending.</p>
+      </div>
+      <div class="stint second" id="rsvp">
+        <div>
+          <p class="when"><b>Software Engineering Intern</b><br>February to May&nbsp;2025, La&nbsp;Cañada&nbsp;Flintridge</p>
+          <h4>RSVP-Lite: software for robotic missions</h4>
+          <p>RSVP-Lite is ground-station and visualization software for robotic missions.</p>
+        </div>
+        <dl>
+          <div><dt>Features</dt><dd>I added full-stack features to RSVP-Lite and fixed bugs in it.</dd></div>
+          <div><dt>Mission logs</dt><dd>I built the Python pipeline that makes its logs searchable for debugging.</dd></div>
+          <div><dt>Robot events</dt><dd>I built a service that stores live robot events so they can be queried.</dd></div>
+        </dl>
+      </div>
+      <div class="shots" data-work="jpl"></div>
+    </article>
+
+    <article class="lead-role beside" id="slb">
+      <div class="stint">
+        <h3>SLB</h3>
+        <p class="when"><b>Software Engineering Intern</b><br>May to August&nbsp;2026, Sunnyvale</p>
+        <h4>An interface that AI agents update as you use it</h4>
+        <p>I shipped a React app that helps SLB’s innovation center explore years of its own technology data. People ask for what they need, and an AI agent adds or changes parts of the screen to answer.</p>
+        <p><b>My part.</b> I designed the shared, reusable components behind it. The app and the agents assemble and modify views from the same set.</p>
+        <div class="shots" data-work="slb"></div>
+      </div>
+      <figure>
+        <picture>
+          <source media="(max-width:560px)" srcset="img/experience/slb-interface-phone.svg" width="360" height="540">
+          <img src="img/experience/slb-interface.svg" width="800" height="560" loading="lazy" alt="Diagram. A request to show results by year goes to an AI agent. The agent takes a chart from a shelf of shared components and adds it to an app screen that already holds a timeline, a table, and a line graph.">
+        </picture>
+        <figcaption>An illustration of how it works, not a screenshot of SLB’s app.</figcaption>
+      </figure>
+    </article>
+
+    <article class="role-row" id="emcore">
+      <div><h3>EMCORE</h3><p class="when"><b>Engineering Intern, R&amp;D and Manufacturing</b><br>Since November&nbsp;2026, Concord</p></div>
+      <div class="stint">
+        <h4>Predicting motion sensor test results</h4>
+        <p>I train machine learning models on build and test data to predict how a motion sensor will test. The goal is to help engineers choose which parts to pair. That matching step is planned, not built.</p>
+        <p>Separately, I’m building a traceability dashboard in C# and SQL that tracks which parts go into which units.</p>
+        <div class="shots" data-work="emcore"></div>
+      </div>
+      <figure><img src="img/experience/emcore-prediction.svg" width="440" height="280" loading="lazy" alt="Diagram. Build data and test data feed a model, which gives a predicted result. Part matching is drawn with a dashed outline and marked as planned."><figcaption>Illustration, with no company data.</figcaption></figure>
+    </article>
+
+    <article class="role-row" id="coupang">
+      <div><h3>Coupang</h3><p class="when"><b>Software Engineer Intern</b><br>Through Business &amp; Software at Berkeley<br>September to December&nbsp;2026, Berkeley</p></div>
+      <div class="stint">
+        <h4>Turning product photos into structured listings</h4>
+        <p>For this client project, our Berkeley team built a pipeline that turns product photos and seller notes into structured listings.</p>
+        <p><b>My part.</b> I worked on the pipeline and compared small vision models that run locally with a larger hosted one. The local models cost much less to run and left less to review by hand.</p>
+        <div class="shots" data-work="coupang"></div>
+      </div>
+      <figure><img src="img/experience/coupang-listing.svg" width="440" height="280" loading="lazy" alt="Diagram. A photo of a red mug and a few lines of seller notes become a listing with type, color, material, and size filled in."><figcaption>Illustration, with a made-up product.</figcaption></figure>
+    </article>
+
+    <article class="role-row" id="sailboat">
+      <div><h3>UC Berkeley sailing drones</h3><p class="when"><b>Controls and Embedded Software Researcher</b><br>September to December&nbsp;2025, Berkeley</p></div>
+      <div class="stint">
+        <h4>Live telemetry from autonomous sailboats</h4>
+        <p>I built the telemetry from end to end, so a team on shore can watch a mission live or replay it later. A microcontroller on the boat sends readings by radio to a Raspberry Pi on shore, which passes them to a server for storage and live charts.</p>
+        <p>I designed the message format so one pipeline can serve several boats with different sensors, even over a radio link that drops out.</p>
+        <div class="shots" data-work="sailboat"></div>
+      </div>
+      <figure><img src="img/experience/sailing-telemetry.svg" width="440" height="280" loading="lazy" alt="Diagram. A sailboat sends readings by radio, with a few missing, to a Raspberry Pi, which feeds a screen of live charts."><figcaption>Illustration of the path from boat to shore.</figcaption></figure>
+    </article>
+
+    <article class="role-row" id="leadership">
+      <div><h3>Business &amp; Software at Berkeley</h3><p class="when"><b>Vice President of Projects</b><br>Since September&nbsp;2026, Berkeley</p></div>
+      <div class="stint">
+        <h4>Leading four client projects at once</h4>
+        <p>I’m responsible for four concurrent client projects. I staff each team by technical background, review the scope at the start, and review the work before delivery.</p>
+      </div>
+      <figure><img src="img/experience/client-projects.svg" width="440" height="280" loading="lazy" alt="Diagram. Four project tracks run side by side, each moving from staffing to scope, through the work, to review. The first has reached review."><figcaption>Illustration, not the status of real projects.</figcaption></figure>
+    </article>
   </section>
 
   <section class="projects selected" id="projects">
@@ -65,7 +169,7 @@
       <div>
         <h3>RenderDistill</h3>
         <p class="sub">Gaussian splats that pop less as the camera moves</p>
-        <p class="when">CS 184 final project, team of four<br>November to December 2026</p>
+        <p class="when">CS 184 final project, team of four<br>November to December&nbsp;2026</p>
         <p>Gaussian splatting draws a photographed scene in real time, but it sorts its soft blobs only roughly. Colors bleed, and they pop as the camera moves. A slower renderer called StopThePop fixes this by sorting more carefully on every frame.</p>
         <p>We used StopThePop as the reference and retrained existing scenes so the fast renderer comes closer to it. The extra work happens once, in training. Each frame is still drawn by the standard renderer.</p>
         <p><b>Result.</b> On camera views held out of training, our renders were closer to StopThePop than to standard splatting in all eight scenes. They scored 31 to 46 dB against StopThePop and 26 to 37 dB against standard splatting (PSNR, where higher means a closer match).</p>
@@ -84,7 +188,7 @@
       <div>
         <h3>Project Orama</h3>
         <p class="sub">A drone designed to navigate without GPS</p>
-        <p class="when">Founder and lead<br>April to August 2025</p>
+        <p class="when">Founder and lead<br>April to August&nbsp;2025</p>
         <p>Instead of GPS, the design finds its way with what the drone can see and measure:</p>
         <ol class="path"><li>Cameras, LiDAR, and time-of-flight sensors</li><li>OpenCV perception</li><li>C++ flight controller</li><li>Motors</li></ol>
         <p><b>Testing.</b> The project includes test code for the LiDAR, distance sensors, and motor controllers, and a four-motor stand built for tuning the flight controller.</p>
@@ -95,66 +199,13 @@
     </article>
   </section>
 
-  <section class="work" id="work">
-    <h2>Work and leadership</h2>
-    <article id="emcore">
-      <div><h3>EMCORE</h3><p class="when">Engineering intern, R&amp;D and manufacturing<br>Since November 2026, Concord</p></div>
-      <div>
-        <p>I train models on build and test data to predict how a motion sensor will test. The goal is to help engineers choose which parts to pair. That matching step is still ahead.</p>
-        <p>Separately, I’m building the dashboard, in C# and SQL, that tracks which parts go into which units.</p>
-      </div>
-      <div class="shots" data-work="emcore"></div>
-    </article>
-    <article id="coupang">
-      <div><h3>Coupang</h3><p class="when">Software engineer intern, through Business &amp; Software at Berkeley<br>September to December 2026, Berkeley</p></div>
-      <div>
-        <p>Our Berkeley team built a pipeline that turns product photos and seller notes into structured listings.</p>
-        <p>I worked on the pipeline and compared small vision models that run locally with a larger hosted one. The local models cost much less to run and left less to review by hand.</p>
-      </div>
-      <div class="shots" data-work="coupang"></div>
-    </article>
-    <article id="leadership">
-      <div><h3>Business &amp; Software at Berkeley</h3><p class="when">Vice president of projects<br>Since September 2026, Berkeley</p></div>
-      <div>
-        <p>I lead four client projects at a time. I staff each team by technical background, and I review its scope at the start and its work before delivery.</p>
-      </div>
-    </article>
-    <article id="slb">
-      <div><h3>SLB</h3><p class="when">Software engineering intern<br>May to August 2026, Sunnyvale</p></div>
-      <div>
-        <p>I shipped a React app that helps SLB’s innovation center explore years of its own technology data. As someone asks for things, an AI agent adds and changes parts of the screen to answer.</p>
-        <p>I designed the parts as one shared set of components, so the app and the agents build screens from the same pieces.</p>
-      </div>
-      <div class="shots" data-work="slb"></div>
-    </article>
-    <article id="sailboat">
-      <div><h3>UC Berkeley sailing drones</h3><p class="when">Controls and embedded software researcher<br>September to December 2025, Berkeley</p></div>
-      <div>
-        <p>I built the telemetry for autonomous sailboats from end to end, so a team on shore can watch a mission live or replay it later.</p>
-        <ol class="path"><li>Microcontroller and radio on the boat</li><li>Raspberry Pi on shore</li><li>Live charts and replay</li></ol>
-        <p>I designed the message format so one pipeline can serve several boats with different sensors, even over a radio link that drops out.</p>
-      </div>
-      <div class="shots" data-work="sailboat"></div>
-    </article>
-    <article id="jpl">
-      <div><h3>NASA Jet Propulsion Laboratory</h3><p class="when">Systems engineering intern, May to August 2025<br>Software engineering intern, February to May 2025<br>La Cañada Flintridge</p></div>
-      <div>
-        <p>NASA keeps a list of technology gaps it needs to close, called shortfalls. My team was building an AI pipeline for systems engineers, and I built the step that finds technologies that could fill each gap. It uses text embeddings to score how closely a technology’s description fits a gap’s.</p>
-        <p>I’m named on the project’s pending patent.</p>
-        <p>I also built search that lets engineers ask mission and engineering documents a question in plain language.</p>
-        <p>In my first internship there, I added features to RSVP-Lite, ground-station and visualization software for robotic missions. I built the Python pipeline that makes its logs searchable for debugging, and a service that stores live robot events so they can be queried.</p>
-      </div>
-      <div class="shots" data-work="jpl"></div>
-    </article>
-  </section>
-
   <section class="skills" id="skills">
-    <h2>Skills</h2>
+    <h2>Skills and tools</h2>
     <div class="proof">
       <div><h3>AI applications</h3><p><a href="#jpl">Technology matching at NASA JPL</a><a href="#slb">Screens that AI agents build at SLB</a></p></div>
       <div><h3>Machine learning</h3><p><a href="#emcore">Sensor test prediction at EMCORE</a><a href="#coupang">Local vision models for Coupang</a><a href="#flow">Flow matching from scratch</a></p></div>
       <div><h3>Interface engineering</h3><p><a href="#slb">React components at SLB</a><a href="#algoviz">Step-through lessons in AlgoViz</a></p></div>
-      <div><h3>Data and telemetry</h3><p><a href="#sailboat">Live and replayed sailing missions</a><a href="#jpl">Searchable mission logs at NASA JPL</a></p></div>
+      <div><h3>Data and telemetry</h3><p><a href="#sailboat">Live and replayed sailing missions</a><a href="#rsvp">Searchable mission logs at NASA JPL</a></p></div>
       <div><h3>Computer vision</h3><p><a href="#sandevistan">Live video effects in the Sandevistan</a><a href="#orama">OpenCV perception in Orama</a><a href="#panoramas">Automatic panoramas</a></p></div>
       <div><h3>Graphics and rendering</h3><p><a href="#renderdistill">Splat retraining in RenderDistill</a><a href="#pathtracer">Path tracer</a><a href="#cloth">Cloth simulator</a></p></div>
     </div>
@@ -178,7 +229,7 @@
       <div>
         <h3>Recreating the Sandevistan</h3>
         <p class="sub">Live video afterimages that stay in the room</p>
-        <p class="when">CS 180 final project, team of four<br>November to December 2026</p>
+        <p class="when">CS 180 final project, team of four<br>November to December&nbsp;2026</p>
         <p>In <cite>Cyberpunk: Edgerunners</cite>, the Sandevistan lets its user move so fast that they leave a neon trail. We made the effect automatic, on a webcam or on recorded clips.</p>
         <p>The program cuts the person out of every frame, then tracks corners in the background to measure how the camera moved. It moves the whole trail to match, so the trail stays put in the room.</p>
         <p>Made with Victor Li, Howard Yao, and Eric Vo.</p>
@@ -238,7 +289,7 @@
       <div>
         <h3>AlgoViz</h3>
         <p class="sub">Algorithms you can step through</p>
-        <p class="when">April 2023</p>
+        <p class="when">April&nbsp;2023</p>
         <p>When I was fourteen, I asked my teacher how the older students were making software. She handed me the programs and the lessons, and I haven’t stopped since.</p>
         <p>Years later I was the one tutoring. I built AlgoViz in D3 so my students could go through an algorithm one move at a time.</p>
         <p><a href="https://nikko-adrian-pacleb.github.io/AlgoViz/algorithm/sort/index.html">AlgoViz sorting lessons</a></p>
@@ -247,7 +298,7 @@
   </section>
 
   <section class="photos" id="photos">
-    <h2>Photos</h2>
+    <h2>Photography</h2>
     <p>Away from the keyboard I take photos, model things in 3D, and practice speaking new languages.</p>
     <div id="gallery"></div>
   </section>
@@ -259,7 +310,7 @@
   <p class="mail"><a href="mailto:pacleb.nikko@gmail.com">pacleb.nikko@gmail.com</a></p>
   <p class="more"><a href="https://www.linkedin.com/in/nikko-adrian-pacleb/">LinkedIn</a><a href="https://github.com/Nikko-Adrian-Pacleb">GitHub</a><a href="3d.html">Fly through the 3D site</a></p>
   <p class="joke">This is the end! Not of the world, only of my portfolio.</p>
-  <div class="city" id="city" aria-hidden="true"><img src="img/skyline.svg" alt="" loading="lazy"></div>
+  <div class="city" id="city" aria-hidden="true"><img src="img/skyline.svg" width="1440" height="820" alt="" loading="lazy"></div>
 </footer>
 <script type="module" src="js/classic.js"></script>
 </body>
