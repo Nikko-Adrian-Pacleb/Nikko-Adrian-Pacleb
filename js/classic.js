@@ -6,7 +6,14 @@ const el = (tag, props, ...kids) => { const e = Object.assign(document.createEle
 const slot = (p) => p.src ? el('img', { src: p.src, alt: p.alt ?? p.caption, loading: 'lazy' }) : el('span', { className: 'empty', textContent: p.caption })
 for (const box of document.querySelectorAll('[data-work]')) {
   const list = (work[box.dataset.work] ?? []).filter((p) => p.src || showEmpty)
-  list.length ? box.append(...list.map(slot)) : box.remove()
+  if (!list.length) { box.remove(); continue }
+  box.append(...list.map((p) => {
+    const pic = slot(p), r = p.width / p.height || 1.5
+    pic.style.aspectRatio = r
+    const f = el('figure', {}, pic); if (p.src) f.append(el('figcaption', { textContent: p.caption }))
+    f.style.setProperty('--r', r)
+    return f
+  }))
 }
 document.getElementById('gallery').append(...gallery.filter((p) => p.src || showEmpty).map((p) => {
   const pic = slot(p)

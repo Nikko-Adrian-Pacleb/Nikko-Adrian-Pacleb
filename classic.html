@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nikko Adrian Pacleb, Software and AI Engineer</title>
-<meta name="claude:search" content="The classic version of Nikko Adrian Pacleb's portfolio. It opens with a photo, role, and short introduction. Experience follows, with a drawn diagram for each of six roles, led by NASA JPL and SLB. Then come two selected projects with a before and after slider and a video, skills linked to examples, more projects, photography, and contact details above a drawn city whose windows light up near the cursor. A link leads to the 3D version.">
+<meta name="claude:search" content="The classic version of Nikko Adrian Pacleb's portfolio. It opens with a photo, role, and short introduction. Experience follows, led by NASA JPL and SLB, with four shorter roles below. Then come two selected projects with a before and after slider and a video, skills linked to examples, more projects, photography, and contact details above a drawn city whose windows light up near the cursor. A link leads to the 3D version.">
 <meta name="description" content="Experience, projects, and photography by Nikko Adrian Pacleb, a software and AI engineer who builds for space, energy, e-commerce, and manufacturing.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
@@ -40,22 +40,13 @@
     </div>
   </section>
 
-  <!-- Experience. Each graphic is a file in img/experience/. To swap one, replace that file, or point
-       its <img> at a new one and update width, height, alt, and the caption. The NASA JPL and SLB graphics
-       also have a phone version in their <source> line; delete that line to use one image everywhere.
-       Photos listed under `work` in js/photos.js still show up below the text of the matching role. -->
+  <!-- Photos for each role come from the `work` list in js/photos.js. A role with no photo shows only its text. -->
   <section class="work" id="work">
     <h2>Experience</h2>
 
     <article class="lead-role" id="jpl">
       <h3>NASA Jet Propulsion Laboratory</h3>
-      <figure>
-        <picture>
-          <source media="(max-width:900px)" srcset="img/experience/jpl-matching-phone.svg" width="360" height="560">
-          <img src="img/experience/jpl-matching.svg" width="1280" height="540" alt="Diagram. NASA needs on the left are joined through a grid of small windows to mission capabilities on the right. Landing safely on rough ground meets terrain-relative navigation, sending more data from deep space meets laser communications, and making oxygen on Mars meets oxygen from carbon dioxide.">
-        </picture>
-        <figcaption>An illustration with well-known public missions, not project results. Needs and capabilities with similar meanings land close together.</figcaption>
-      </figure>
+      <div class="shots" data-work="jpl"></div>
       <div class="stint">
         <p class="when"><b>Systems Engineering Intern</b><br>May to August&nbsp;2025, La&nbsp;Cañada&nbsp;Flintridge</p>
         <h4>REIMAGINE: AI-assisted mission planning</h4>
@@ -69,7 +60,7 @@
         <p>Accepted for publication as a technical note. I’m a co-author.</p>
         <p class="patent">A patent application for REIMAGINE is pending.</p>
       </div>
-      <div class="stint second" id="rsvp">
+      <div class="stint pair second" id="rsvp">
         <div>
           <p class="when"><b>Software Engineering Intern</b><br>February to May&nbsp;2025, La&nbsp;Cañada&nbsp;Flintridge</p>
           <h4>RSVP-Lite: software for robotic missions</h4>
@@ -81,25 +72,21 @@
           <div><dt>Robot events</dt><dd>I built a service that stores live robot events so they can be queried.</dd></div>
         </dl>
       </div>
-      <div class="shots" data-work="jpl"></div>
     </article>
 
-    <article class="lead-role beside" id="slb">
-      <div class="stint">
-        <h3>SLB</h3>
-        <p class="when"><b>Software Engineering Intern</b><br>May to August&nbsp;2026, Sunnyvale</p>
-        <h4>An interface that AI agents update as you use it</h4>
-        <p>I shipped a React app that helps SLB’s innovation center explore years of its own technology data. People ask for what they need, and an AI agent adds or changes parts of the screen to answer.</p>
-        <p><b>My part.</b> I designed the shared, reusable components behind it. The app and the agents assemble and modify views from the same set.</p>
-        <div class="shots" data-work="slb"></div>
+    <article class="lead-role" id="slb">
+      <h3>SLB</h3>
+      <div class="shots" data-work="slb"></div>
+      <div class="stint pair">
+        <div>
+          <p class="when"><b>Software Engineering Intern</b><br>May to August&nbsp;2026, Sunnyvale</p>
+          <h4>An interface that AI agents update as you use it</h4>
+        </div>
+        <div>
+          <p>I shipped a React app that helps SLB’s innovation center explore years of its own technology data. People ask for what they need, and an AI agent adds or changes parts of the screen to answer.</p>
+          <p><b>My part.</b> I designed the shared, reusable components behind it. The app and the agents assemble and modify views from the same set.</p>
+        </div>
       </div>
-      <figure>
-        <picture>
-          <source media="(max-width:560px)" srcset="img/experience/slb-interface-phone.svg" width="360" height="540">
-          <img src="img/experience/slb-interface.svg" width="800" height="560" loading="lazy" alt="Diagram. A request to show results by year goes to an AI agent. The agent takes a chart from a shelf of shared components and adds it to an app screen that already holds a timeline, a table, and a line graph.">
-        </picture>
-        <figcaption>An illustration of how it works, not a screenshot of SLB’s app.</figcaption>
-      </figure>
     </article>
 
     <article class="role-row" id="emcore">
@@ -108,9 +95,8 @@
         <h4>Predicting motion sensor test results</h4>
         <p>I train machine learning models on build and test data to predict how a motion sensor will test. The goal is to help engineers choose which parts to pair. That matching step is planned, not built.</p>
         <p>Separately, I’m building a traceability dashboard in C# and SQL that tracks which parts go into which units.</p>
-        <div class="shots" data-work="emcore"></div>
       </div>
-      <figure><img src="img/experience/emcore-prediction.svg" width="440" height="280" loading="lazy" alt="Diagram. Build data and test data feed a model, which gives a predicted result. Part matching is drawn with a dashed outline and marked as planned."><figcaption>Illustration, with no company data.</figcaption></figure>
+      <div class="shots" data-work="emcore"></div>
     </article>
 
     <article class="role-row" id="coupang">
@@ -119,9 +105,8 @@
         <h4>Turning product photos into structured listings</h4>
         <p>For this client project, our Berkeley team built a pipeline that turns product photos and seller notes into structured listings.</p>
         <p><b>My part.</b> I worked on the pipeline and compared small vision models that run locally with a larger hosted one. The local models cost much less to run and left less to review by hand.</p>
-        <div class="shots" data-work="coupang"></div>
       </div>
-      <figure><img src="img/experience/coupang-listing.svg" width="440" height="280" loading="lazy" alt="Diagram. A photo of a red mug and a few lines of seller notes become a listing with type, color, material, and size filled in."><figcaption>Illustration, with a made-up product.</figcaption></figure>
+      <div class="shots" data-work="coupang"></div>
     </article>
 
     <article class="role-row" id="sailboat">
@@ -130,9 +115,8 @@
         <h4>Live telemetry from autonomous sailboats</h4>
         <p>I built the telemetry from end to end, so a team on shore can watch a mission live or replay it later. A microcontroller on the boat sends readings by radio to a Raspberry Pi on shore, which passes them to a server for storage and live charts.</p>
         <p>I designed the message format so one pipeline can serve several boats with different sensors, even over a radio link that drops out.</p>
-        <div class="shots" data-work="sailboat"></div>
       </div>
-      <figure><img src="img/experience/sailing-telemetry.svg" width="440" height="280" loading="lazy" alt="Diagram. A sailboat sends readings by radio, with a few missing, to a Raspberry Pi, which feeds a screen of live charts."><figcaption>Illustration of the path from boat to shore.</figcaption></figure>
+      <div class="shots" data-work="sailboat"></div>
     </article>
 
     <article class="role-row" id="leadership">
@@ -141,7 +125,6 @@
         <h4>Leading four client projects at once</h4>
         <p>I’m responsible for four concurrent client projects. I staff each team by technical background, review the scope at the start, and review the work before delivery.</p>
       </div>
-      <figure><img src="img/experience/client-projects.svg" width="440" height="280" loading="lazy" alt="Diagram. Four project tracks run side by side, each moving from staffing to scope, through the work, to review. The first has reached review."><figcaption>Illustration, not the status of real projects.</figcaption></figure>
     </article>
   </section>
 
