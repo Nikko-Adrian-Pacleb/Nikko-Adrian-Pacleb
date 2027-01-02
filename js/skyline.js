@@ -1,7 +1,7 @@
 // The skyline from the 2022 site. Its windows light up near the cursor and flicker now and then.
 const still = matchMedia('(prefers-reduced-motion: reduce)')
-export async function lightSkyline(city, area) {
-  const res = await fetch('img/skyline.svg')
+export async function lightSkyline(city, area, src = 'img/skyline.svg') {
+  const res = await fetch(src)
   if (!res.ok) return
   const svg = new DOMParser().parseFromString(await res.text(), 'image/svg+xml').documentElement
   city.replaceChildren(document.importNode(svg, true))

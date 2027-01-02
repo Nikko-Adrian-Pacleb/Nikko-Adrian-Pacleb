@@ -1,5 +1,6 @@
 import { gallery, work, showEmpty } from './photos.js'
 import { lightSkyline } from './skyline.js'
+import './loops.js'
 
 // ---------- photos ----------
 const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e }
@@ -28,17 +29,6 @@ document.getElementById('gallery').append(...gallery.filter((p) => p.src || show
 for (const box of document.querySelectorAll('.compare')) {
   const range = box.querySelector('input'), set = () => box.style.setProperty('--n', range.value)
   range.addEventListener('input', set); set()
-}
-
-// ---------- looping samples: play while on screen, unless paused or motion is reduced ----------
-for (const box of document.querySelectorAll('.loop')) {
-  const video = box.querySelector('video'), button = el('button', { type: 'button', textContent: 'Play' })
-  let wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false
-  const update = () => { if (wanted && seen) video.play().catch(() => {}); else video.pause() }
-  video.controls = false; box.append(button)
-  for (const type of ['play', 'pause']) video.addEventListener(type, () => { button.textContent = video.paused ? 'Play' : 'Pause' })
-  button.addEventListener('click', () => { wanted = video.paused; seen = true; update() })
-  new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; update() }, { threshold: 0.35 }).observe(box)
 }
 
 lightSkyline(document.getElementById('city'), document.getElementById('contact'))

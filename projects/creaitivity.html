@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CreAItivity, an AI video editor by Nikko Adrian Pacleb</title>
+<meta name="claude:search" content="Nikko Adrian Pacleb's project page for CreAItivity, a Mac video editor where a language model writes each effect. It opens with a short description, facts, and a screenshot of the editor. Four steps with screenshots show how an effect is made, and eight more screenshots show the rest of the app. Palette and dot size controls, a clip of arrows painted on a road, effects on photos, what stays on the Mac, and export speeds follow.">
+<meta name="description" content="CreAItivity is a video editor for the Mac. Describe an effect, and a language model writes the program that draws it.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../img/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/classic.css">
+<link rel="stylesheet" href="../css/project.css">
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+
+<header class="bar">
+  <a class="mark" href="../index.html" aria-label="Nikko Adrian Pacleb, home">
+    <svg viewBox="0 0 372 400" aria-hidden="true"><path d="M0 22 43 48V310L0 285ZM54 55 66 62 95 133 155 167V211L120 190 144 250V368L132 361 103 290 43 256V212L79 233 54 172ZM155 113 197 138 241 112V376L197 400 155 375ZM251 105 310 78C345 66 372 85 372 126 372 180 335 245 290 264L251 282Z"/></svg>
+  </a>
+  <nav aria-label="Site">
+    <a href="../index.html#projects">All projects</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="opening" id="top">
+    <div>
+      <h1>CreAItivity</h1>
+      <p class="lead">A video editor where you describe an effect, and AI writes it.</p>
+      <p>Click a person or paint part of a clip, then say what you want to happen. A language model writes a small program for that effect, and your Mac runs it on every frame.</p>
+    </div>
+    <dl>
+      <div><dt>Status</dt><dd>In progress, since December&nbsp;2026</dd></div>
+      <div><dt>Runs on</dt><dd>Macs with Apple silicon</dd></div>
+      <div><dt>Built with</dt><dd>Swift, Metal, C, and JavaScript</dd></div>
+      <div><dt>Comes with</dt><dd>24 effects that work offline</dd></div>
+    </dl>
+  </section>
+
+  <section class="app" aria-label="The editor">
+    <figure class="shot"><a href="../img/creaitivity/app-editor.webp"><img src="../img/creaitivity/app-editor.webp" width="2200" height="1412" alt="The CreAItivity window. A street clip printed in navy and coral dots fills the middle, with effects and layers on the left, color and slider controls on the right, and a timeline below."></a><figcaption>The editor, with Ink Shift on a clip made from my own photo. Select any screenshot to see it larger.</figcaption></figure>
+  </section>
+
+  <section class="steps" id="steps">
+    <h2>From a sentence to an effect</h2>
+    <ol>
+      <li>
+        <div><h3>Choose what changes</h3><p>Click a person, paint an area, or mark the four corners of a wall or road. The app follows it through the clip.</p></div>
+        <figure class="shot"><a href="../img/creaitivity/app-person.webp"><img src="../img/creaitivity/app-person.webp" width="1800" height="1155" loading="lazy" alt="The editor with Nikko tinted orange to show the selection, and mask controls on the right."></a><figcaption>The app found me from one click. Orange marks what’s selected.</figcaption></figure>
+      </li>
+      <li>
+        <div><h3>Describe it</h3><p>Type what you want in plain words. You can add a reference picture, too.</p></div>
+        <figure class="shot"><a href="../img/creaitivity/app-prompt.webp"><img src="../img/creaitivity/app-prompt.webp" width="1800" height="1155" loading="lazy" alt="The editor with a street clip open. The prompt reads: Scatter tiny paper diamonds from the moving edge."></a><figcaption>A prompt, ready for the Create effect button.</figcaption></figure>
+      </li>
+      <li>
+        <div><h3>Let the AI write it</h3><p>It writes a short JavaScript program, which the app tries on real frames first. To change the result, say what should be different.</p></div>
+        <figure class="shot"><a href="../img/creaitivity/app-aura.webp"><img src="../img/creaitivity/app-aura.webp" width="1800" height="1155" loading="lazy" alt="The editor with a violet glow around Nikko, and a box on the right asking what should change."></a><figcaption>Aura, a built-in effect, with the box for asking for changes.</figcaption></figure>
+      </li>
+      <li>
+        <div><h3>Adjust and export</h3><p>Move the sliders, save the effect to use on another clip, or export the video in up to 1080p.</p></div>
+        <figure class="shot"><a href="../img/creaitivity/app-export-frame.webp"><img src="../img/creaitivity/app-export-frame.webp" width="1800" height="1155" loading="lazy" alt="The export preview window, showing one full-size frame printed in navy and coral dots."></a><figcaption>Checking one full-size frame before exporting.</figcaption></figure>
+      </li>
+    </ol>
+  </section>
+
+  <section class="tour" id="tour">
+    <h2>More from inside the app</h2>
+    <div>
+      <figure class="shot"><a href="../img/creaitivity/app-welcome.webp"><img src="../img/creaitivity/app-welcome.webp" width="1800" height="1155" loading="lazy" alt="The start screen, with buttons to choose a video or open a project."></a><figcaption>Start with any clip up to 60 seconds long.</figcaption></figure>
+      <figure class="shot"><a href="../img/creaitivity/app-explore-top.webp"><img src="../img/creaitivity/app-explore-top.webp" width="1800" height="1155" loading="lazy" alt="A grid of effects on the same street clip, with Cloudbreak selected."></a><figcaption>Explore tries the built-in effects on your own clip.</figcaption></figure>
+      <figure class="shot"><a href="../img/creaitivity/app-explore.webp"><img src="../img/creaitivity/app-explore.webp" width="1800" height="1155" loading="lazy" alt="More of the effect grid, with Ink Shift selected and an idea for a new effect below."></a><figcaption>Select one to see what it does and get an idea for a new one.</figcaption></figure>
+      <figure class="shot"><a href="../img/creaitivity/app-layers.webp"><img src="../img/creaitivity/app-layers.webp" width="1800" height="1155" loading="lazy" alt="Three effects in a row on the timeline: Ink Shift, Time Loom, and Prism."></a><figcaption>Split a clip, and give each section its own effect.</figcaption></figure>
+      <figure class="shot"><a href="../img/creaitivity/app-road-corners.webp"><img src="../img/creaitivity/app-road-corners.webp" width="1800" height="1155" loading="lazy" alt="Four numbered pins mark a stretch of road, with orange arrows painted between them."></a><figcaption>Four pins tell Road Paint where the road is.</figcaption></figure>
+      <figure class="shot"><a href="../img/creaitivity/app-path.webp"><img src="../img/creaitivity/app-path.webp" width="1800" height="1155" loading="lazy" alt="A paper jet on a curved path with four pins, drawn over the road."></a><figcaption>Slipstream flies a paper jet along a path you draw.</figcaption></figure>
+      <figure class="shot"><a href="../img/creaitivity/app-roadster.webp"><img src="../img/creaitivity/app-roadster.webp" width="1800" height="1155" loading="lazy" alt="An orange 3D sports car on the street in the clip, with path and size controls."></a><figcaption>Roadster puts a 3D car on the road in the clip.</figcaption></figure>
+      <figure class="shot"><a href="../img/creaitivity/app-depth.webp"><img src="../img/creaitivity/app-depth.webp" width="1800" height="1155" loading="lazy" alt="Pale mist fills the far end of a Yosemite valley, while the rocks in front stay clear."></a><figcaption>Cloudbreak uses depth to keep the mist behind the rocks.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="try" id="try">
+    <div class="lab">
+      <figure>
+        <img src="../img/creaitivity/ink-soda-0.webp" width="1134" height="756" alt="A Berkeley street printed in navy, coral, and cream dots.">
+        <figcaption>My photo of a Berkeley street. The app’s own engine rendered every version.</figcaption>
+      </figure>
+      <div>
+        <h2>Every effect has controls</h2>
+        <p>When the AI writes an effect, it also decides what you can adjust. The app turns those choices into sliders and color pickers.</p>
+        <p>These two come from Ink Shift, which prints a clip like a two-ink poster. Try them.</p>
+        <div class="knobs" hidden>
+          <fieldset>
+            <legend>Palette</legend>
+          <label style="--a:#242055;--b:#ff495e;--c:#ffefc4"><input type="radio" name="palette" value="soda" data-colors="navy, coral, and cream" checked><span>Soda</span></label>
+          <label style="--a:#7842ff;--b:#54ebff;--c:#fff8fd"><input type="radio" name="palette" value="aurora" data-colors="violet, cyan, and white"><span>Aurora</span></label>
+          <label style="--a:#521437;--b:#ff911f;--c:#fff5a8"><input type="radio" name="palette" value="mango" data-colors="plum, orange, and yellow"><span>Mango</span></label>
+          <label style="--a:#003944;--b:#17cca4;--c:#fff5e1"><input type="radio" name="palette" value="lagoon" data-colors="deep green, mint, and cream"><span>Lagoon</span></label>
+          <label style="--a:#ffec61;--b:#ff3cb3;--c:#1c1044"><input type="radio" name="palette" value="nightclub" data-colors="yellow, pink, and midnight blue"><span>Nightclub</span></label>
+          </fieldset>
+          <label class="size"><span>Dot size</span><output>1.65%</output><input type="range" min="0" max="4" value="0" step="1" data-values="1.65 2.5 3.5 4.75 6" aria-valuetext="1.65%"></label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reacts" id="reacts">
+    <h2>Effects that know what’s in the shot</h2>
+    <div class="wide">
+      <figure>
+        <div class="loop"><video src="../video/road-paint.mp4" poster="../img/creaitivity/road-paint.jpg" width="1134" height="756" controls muted loop playsinline preload="none" aria-label="Orange arrows between two white lines run up a steep street, lying flat on the road."></video></div>
+        <figcaption>Road Paint on the same photo. I placed the four corners, and the app’s engine drew the arrows in perspective.</figcaption>
+      </figure>
+      <dl>
+        <div><dt>People</dt><dd>Apple’s Vision framework finds the person you click. Afterimage leaves a trail of colored silhouettes behind them.</dd></div>
+        <div><dt>Surfaces</dt><dd>Road Paint and Memory Window stick to a road or wall as the camera moves.</dd></div>
+        <div><dt>Sound</dt><dd>Resonance sends waves through bright edges on each bass hit.</dd></div>
+        <div><dt>Motion</dt><dd>Wet Paint pulls streaks of color behind anything that moves.</dd></div>
+        <div><dt>Depth</dt><dd>Cloudbreak rolls colored mist into the distance.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="looks" id="looks">
+    <h2>Three effects on my own photos</h2>
+    <div>
+      <figure><img src="../img/creaitivity/look-prism.webp" width="768" height="1024" loading="lazy" alt="The Campanile at night, its white stone edged with blue on one side and red on the other."><figcaption>Prism splits the light at UC Berkeley’s Campanile.</figcaption></figure>
+      <figure><img src="../img/creaitivity/look-print.webp" width="768" height="1024" loading="lazy" alt="A Yosemite cliff behind pine trees, printed in violet and cyan dots."><figcaption>Ink Shift turns a Yosemite cliff into a print.</figcaption></figure>
+      <figure><img src="../img/creaitivity/look-wave.webp" width="768" height="1024" loading="lazy" alt="A river above a Yosemite valley. The rock and clouds look rippled, as if seen through glass."><figcaption>Pressure Wave bends rock and clouds like glass.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="inside" id="inside">
+    <div>
+      <h2>Your footage stays on your Mac</h2>
+      <dl>
+        <div><dt>The AI gets</dt><dd>Your description, the effect’s program if you’re changing one, and measurements such as color and movement, sent as numbers.</dd></div>
+        <div><dt>The Mac keeps</dt><dd>Every video frame, mask, and reference image.</dd></div>
+        <div><dt>The sandbox</dt><dd>AI-written programs run in a separate, locked-down process. Each frame starts fresh, with limits on time and memory.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h2>Faster exports and previews</h2>
+      <dl>
+        <div><dt>People</dt><dd>A two-second 1080p clip with a detailed person mask and a trail exports in <b>3.5&nbsp;seconds</b> on my Mac, down from <b>9.7</b>.</dd></div>
+        <div><dt>Sound</dt><dd>Resonance exports at <b>181</b> frames per second in 1080p, up from <b>118</b>, with identical pixels.</dd></div>
+        <div><dt>Sliders</dt><dd>In a two-second test drag, the preview drew all <b>120</b> changes. It used to wait until you let go.</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <h2>Want to know more?</h2>
+  <p>CreAItivity isn’t available to download yet, but I’m happy to talk about it.</p>
+  <p class="mail"><a href="mailto:pacleb.nikko@gmail.com">pacleb.nikko@gmail.com</a></p>
+  <p class="more"><a href="../index.html#projects">All projects</a><a href="../index.html#cart">Next: Cart prediction</a></p>
+  <div class="city" id="city" aria-hidden="true"><img src="../img/skyline.svg" width="1440" height="820" alt="" loading="lazy"></div>
+</footer>
+<script type="module" src="../js/project.js"></script>
+</body>
+</html>
